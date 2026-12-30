@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme. Pages use the class names below, so a new look mostly means editing this file. */
+@layer base {
+  :root {
+    --page: 255 255 255;
+    --panel: 244 246 249;
+    --ink: 23 28 38;
+    --muted: 82 91 107;
+    --line: 134 143 158;
+    --accent: 29 78 216;
+    --on-accent: 255 255 255;
+    --error: 180 24 24;
+    --font: "Plex", "Segoe UI", Tahoma, Arial, sans-serif;
+  }
+
+  @font-face {
+    font-family: "Plex";
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/plex-latin-400.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Plex";
+    font-weight: 600;
+    font-display: swap;
+    src: url("../fonts/plex-latin-600.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Plex";
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/plex-arabic-400.woff2") format("woff2");
+    unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+FB50-FDFF, U+FE70-FEFC;
+  }
+  @font-face {
+    font-family: "Plex";
+    font-weight: 600;
+    font-display: swap;
+    src: url("../fonts/plex-arabic-600.woff2") format("woff2");
+    unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+FB50-FDFF, U+FE70-FEFC;
+  }
+
+  html {
+    @apply scroll-pt-24 bg-page font-sans text-ink;
+  }
+  /* Set by the script in each page's head, and removed once Arabic text is in place. */
+  html.lang-pending body {
+    visibility: hidden;
+  }
+  body {
+    @apply flex min-h-screen flex-col text-base leading-relaxed;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold leading-snug;
+    text-wrap: balance;
+  }
+  h1 {
+    @apply text-3xl md:text-5xl md:leading-tight;
+  }
+  h2 {
+    @apply text-2xl md:text-3xl;
+  }
+  h3 {
+    @apply text-lg md:text-xl;
+  }
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-accent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-5xl px-5;
+  }
+  .text {
+    @apply max-w-2xl;
+  }
+  .intro {
+    @apply mt-4 max-w-2xl text-lg text-muted md:text-xl md:leading-relaxed;
+  }
+  .page-head {
+    @apply pb-10 pt-10 md:pb-14 md:pt-16;
+  }
+  .section {
+    @apply border-t border-line/40 py-10 md:py-14;
+  }
+  .section > h2 {
+    @apply mb-6;
+  }
+  .link {
+    @apply font-semibold text-accent underline underline-offset-4 hover:no-underline;
+  }
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center rounded border border-accent bg-accent px-6 py-2 font-semibold text-on-accent hover:opacity-90 disabled:opacity-60;
+  }
+  .btn-quiet {
+    @apply inline-flex min-h-[44px] items-center justify-center rounded border border-line bg-page px-4 py-2 font-semibold text-ink hover:border-ink;
+  }
+  .bullets {
+    @apply max-w-2xl list-disc space-y-2 ps-6;
+  }
+
+  /* Header */
+  .skip {
+    @apply sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-3 focus:z-10 focus:bg-page focus:p-3;
+  }
+  .site-header {
+    @apply border-b border-line/40 bg-page;
+  }
+  .site-header .wrap {
+    @apply flex flex-wrap items-center gap-x-2 gap-y-2 py-3;
+  }
+  .brand {
+    @apply me-auto inline-flex min-h-[44px] items-center text-lg font-semibold;
+  }
+  .menu {
+    @apply order-last w-full lg:order-none lg:w-auto;
+  }
+  .js .menu:not(.open) {
+    @apply hidden lg:block;
+  }
+  .menu ul {
+    @apply flex flex-col lg:flex-row;
+  }
+  .menu a {
+    @apply flex min-h-[44px] items-center px-3 hover:underline;
+  }
+  .menu a[aria-current] {
+    @apply font-semibold text-accent underline underline-offset-8;
+  }
+  .menu-button {
+    @apply hidden;
+  }
+  .js .menu-button {
+    @apply inline-flex lg:hidden;
+  }
+  .header-register {
+    @apply hidden sm:inline-flex;
+  }
+  html[lang="ar"] .when-en,
+  html[lang="en"] .when-ar {
+    display: none;
+  }
+  html:not(.js) .needs-js {
+    display: none;
+  }
+
+  /* Label and value pairs, such as date and place */
+  .facts {
+    @apply grid max-w-3xl gap-x-8 gap-y-4 sm:grid-cols-2;
+  }
+  .facts dt {
+    @apply text-muted;
+  }
+  .facts dd {
+    @apply font-semibold;
+  }
+
+  /* Numbered or dated rows */
+  .rows {
+    @apply divide-y divide-line/40 border-t border-line/40;
+  }
+  .rows > li {
+    @apply grid gap-x-8 gap-y-2 py-6 md:grid-cols-[14rem_1fr];
+  }
+  .rows-wide > li {
+    @apply md:grid-cols-1;
+  }
+  .rows .when {
+    @apply text-muted;
+  }
+
+  /* The competition on the home page, kept visibly apart from the workshops */
+  .feature {
+    @apply my-6 rounded bg-panel p-6 md:my-10 md:p-12;
+  }
+  .feature h2 {
+    @apply text-3xl md:text-5xl;
+  }
+
+  .notice {
+    @apply max-w-2xl rounded border-s-4 border-accent bg-panel p-5;
+  }
+  .notice-error {
+    @apply border-error;
+  }
+
+  /* Questions */
+  .qa {
+    @apply max-w-3xl border-b border-line/40;
+  }
+  .qa summary {
+    @apply min-h-[44px] cursor-pointer py-3 font-semibold;
+  }
+  .qa p {
+    @apply pb-5;
+  }
+
+  /* Form */
+  .field {
+    @apply max-w-xl;
+  }
+  .field label {
+    @apply block font-semibold;
+  }
+  .field .hint {
+    @apply text-muted;
+  }
+  .input {
+    @apply mt-1 block min-h-[44px] w-full rounded border border-line bg-page px-3 py-2 text-base text-ink;
+  }
+  .input[aria-invalid="true"] {
+    @apply border-2 border-error;
+  }
+  .error {
+    @apply mt-1 font-semibold text-error;
+  }
+  .trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .site-footer {
+    @apply mt-auto border-t border-line/40 bg-panel py-8;
+  }
+  .logos {
+    @apply mt-5 flex flex-wrap items-center gap-6;
+  }
+}
+
+/* Must win over any display class above. */
+[hidden] {
+  display: none !important;
+}
