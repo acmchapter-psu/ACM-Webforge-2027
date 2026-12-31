@@ -1,0 +1,83 @@
+/* Design C: Campus. One long illustrated map with a route from Register to competition day. */
+@font-face { font-family: "Sign"; font-weight: 400; font-display: swap; src: url("fonts/overpass-400.woff2") format("woff2"); }
+@font-face { font-family: "Sign"; font-weight: 600; font-display: swap; src: url("fonts/overpass-600.woff2") format("woff2"); }
+@font-face { font-family: "Sign"; font-weight: 900; font-display: swap; src: url("fonts/overpass-900.woff2") format("woff2"); }
+@font-face { font-family: "Sign Arabic"; font-weight: 900; font-display: swap; src: url("fonts/alexandria-arabic-900.woff2") format("woff2"); unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+FB50-FDFF, U+FE70-FEFC; }
+
+:root { --focus: #14213d; --ink: #14213d; --navy: #123a78; --yellow: #ffc928; }
+html { background: #e4e9dc; }
+body { color: var(--ink); font-family: "Text Arabic", "Sign", "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.45; }
+h1, h2, h3, .brand, .btn, .format, .you b { font-family: "Sign Arabic", "Sign", "Segoe UI", Tahoma, sans-serif; font-weight: 900; line-height: 1.04; }
+html[lang="ar"] :is(h1, h2, h3, .btn, .format) { line-height: 1.35; }
+.sign { position: absolute; background: var(--navy); color: #fff; border-radius: 1rem; --focus: #fff; }
+.sign::after { content: ""; position: absolute; inset: 0.8rem; border: 0.2rem solid #fff; border-radius: 0.5rem; opacity: 0.55; pointer-events: none; }
+.yellow { background: var(--yellow); color: var(--ink); border-radius: 0.8rem; }
+
+.map { position: relative; height: 546rem; }
+.site-header { position: absolute; z-index: 5; inset-inline: 3.2rem; top: 1.8rem; display: flex; align-items: center; gap: 2rem; padding: 0.8rem 1rem 0.8rem 2.4rem; background: var(--navy); color: #fff; border-radius: 1rem; font-size: 1.7rem; font-weight: 600; --focus: #fff; }
+html[lang="ar"] .site-header { padding: 0.8rem 2.4rem 0.8rem 1rem; }
+.brand { font-size: 2.2rem; text-decoration: none; }
+.menu { margin-inline: auto; }
+.menu ul { gap: 2.8rem; }
+.header-register { min-height: 4.6rem; padding-inline: 2.4rem; }
+
+.welcome { inset-inline-start: 6.4rem; top: 10.8rem; width: 86rem; padding: 3.4rem 4rem 3rem; }
+h1 { font-size: 9.4rem; }
+html[lang="ar"] h1 { font-size: 7.8rem; line-height: 1.3; }
+.intro { margin-top: 1.6rem; max-width: 76rem; font-size: 2rem; }
+html[lang="ar"] .intro { margin-top: 2.4rem; font-size: 1.8rem; line-height: 1.65; }
+.facts .sign { inset-inline-start: 15.6rem; width: 64rem; height: 5.8rem; padding-inline: 3.2rem; display: flex; align-items: center; justify-content: space-between; font-size: 2rem; }
+.facts .sign:nth-child(1) { top: 50rem; }
+.facts .sign:nth-child(2) { top: 57rem; }
+.facts .sign:nth-child(3) { top: 64rem; inset-inline-start: 26.6rem; width: 42rem; }
+.facts dd { font-weight: 600; }
+.register { position: absolute; inset-inline-start: 9.6rem; top: 75.2rem; width: 28rem; height: 8.4rem; border: 0.4rem solid var(--ink); font-size: 4rem; }
+.schedule { position: absolute; inset-inline-start: 52rem; top: 76.8rem; padding-inline: 2.4rem; background: #fff; border-radius: 0.8rem; }
+
+.workshops-sign { inset-inline-start: 7.2rem; top: 111rem; width: 82rem; padding: 3.2rem 3.8rem; }
+.workshops-sign h2 { font-size: 5.2rem; }
+.workshops-sign p { margin-top: 1.4rem; }
+.card { position: absolute; padding: 1.6rem 2.2rem 2rem; background: #fff; border-top: 1.4rem solid var(--navy); border-radius: 1rem; font-size: 1.8rem; }
+.card h3 { font-size: 3.2rem; }
+html[lang="ar"] .card h3 { font-size: 2.7rem; }
+.card h3 span:first-child { margin-bottom: 0.3rem; font-size: 1.9rem; color: var(--navy); }
+.card h3 a { text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.card p { margin-top: 0.8rem; }
+.w1 { inset-inline-start: 50rem; top: 142rem; width: 35rem; }
+.w2 { inset-inline-start: 52rem; top: 178rem; width: 38rem; }
+html[lang="ar"] .w2 { top: 176.5rem; }
+.w3 { inset-inline-start: 56rem; top: 226rem; width: 37rem; }
+.stop { position: absolute; width: 6.4rem; height: 6.4rem; border-radius: 50%; background: #fff; color: var(--navy); border: 0.4rem solid var(--navy); font: 900 4rem/6.1rem "Sign", sans-serif; text-align: center; }
+.online { position: absolute; padding: 0.4rem 1.4rem; background: var(--navy); color: #fff; border-radius: 0.6rem; font-size: 1.7rem; font-weight: 600; }
+
+.day-sign { inset-inline-start: 6.4rem; top: 275rem; width: 88rem; padding: 3.6rem 4.6rem 3.2rem; }
+.day-sign h2 { font-size: 13.6rem; line-height: 0.95; }
+html[lang="ar"] .day-sign h2 { font-size: 11.4rem; line-height: 1.25; }
+.day-sign p { margin-top: 1.4rem; font-size: 2.2rem; }
+/* The hall's own screen carries the format, date and place. */
+.screen { position: absolute; inset-inline-start: 14.4rem; top: 322.4rem; width: 43.2rem; height: 24rem; display: flex; flex-direction: column; justify-content: center; padding: 1.6rem 2.8rem; background: #1e55bd; border: 1.1rem solid var(--ink); border-radius: 0.8rem; color: #fff; }
+.screen .format { font-size: 3.9rem; white-space: nowrap; }
+.screen dl { margin-top: 1.6rem; }
+.screen dl div { display: flex; justify-content: space-between; padding-block: 0.6rem; border-top: 0.2rem solid #a9d3d6; }
+.screen dd { font-weight: 600; }
+.door { position: absolute; inset-inline-start: 80rem; top: 321rem; width: 52rem; height: 8.4rem; border: 0.4rem solid var(--ink); font-size: 2.8rem; }
+
+.kiosk { position: absolute; inset-inline-start: 28.6rem; top: 459.4rem; width: 57.8rem; padding: 2.6rem 3.4rem 3rem; background: #fff; border-radius: 1rem; }
+.kiosk h2 { font-size: 4rem; color: var(--navy); }
+html[lang="ar"] .kiosk h2 { font-size: 3.5rem; }
+.kiosk p { margin-top: 1.2rem; }
+.kiosk .btn { margin-top: 1.8rem; padding-inline: 2.8rem; background: var(--navy); color: #fff; border-radius: 0.8rem; }
+.logos { position: absolute; inset-inline: 12rem; top: 515rem; height: 18rem; padding-inline: 7rem; }
+.words { inset-inline: 30rem; top: 533.4rem; padding: 1.6rem 3rem 1.2rem; text-align: center; font-size: 1.8rem; }
+.words p:first-child { font-weight: 600; }
+
+/* The yellow dot follows the route while scrolling. */
+.route { position: absolute; inset: 0; width: 0; height: 0; visibility: hidden; }
+.you { position: absolute; z-index: 4; width: 0; height: 0; inset-inline-start: 23.6rem; top: 86.8rem; pointer-events: none; transition: opacity 0.2s; }
+.you i { position: absolute; inset-inline-start: -2.7rem; top: -2.7rem; width: 5.4rem; height: 5.4rem; border: 0.8rem solid #fff; border-radius: 50%; background: var(--yellow); box-shadow: inset 0 0 0 0.4rem var(--ink); }
+.you b { position: absolute; inset-inline-start: 4.4rem; top: -2.1rem; height: 4.2rem; padding-inline: 1.8rem; display: flex; align-items: center; white-space: nowrap; background: var(--yellow); border-radius: 0.7rem; font-size: 1.9rem; }
+.you b::before { content: ""; position: absolute; inset-inline-start: -0.8rem; top: 1.3rem; width: 1.6rem; height: 1.6rem; background: inherit; transform: rotate(45deg); }
+.you.flip b { inset-inline: auto 4.4rem; }
+.you.flip b::before { inset-inline: auto -0.8rem; }
+.you.hidden { opacity: 0; }
