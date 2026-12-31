@@ -7,14 +7,18 @@ const { JSDOM } = require("jsdom");
 const root = path.join(__dirname, "..");
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/* Opens register.html with its real scripts. `prepare` can change facts or the backend first. */
+/* Opens register.html with its real scripts and registration open, whatever the live status is.
+   `prepare` can change facts or the backend first. */
 function openPage(prepare = () => {}) {
   const html = fs.readFileSync(path.join(root, "register.html"), "utf8");
   const dom = new JSDOM(html, { url: "https://example.test/register.html", runScripts: "outside-only" });
   const { window } = dom;
   const scripts = [...window.document.querySelectorAll("script[src]")].map((s) => s.getAttribute("src"));
   for (const script of scripts) {
-    if (script === "js/register.js") prepare(window.WebForge);
+    if (script === "js/register.js") {
+      window.WebForge.facts.registration.status = "open";
+      prepare(window.WebForge);
+    }
     window.eval(fs.readFileSync(path.join(root, script), "utf8"));
   }
   const byId = (id) => window.document.getElementById(id);

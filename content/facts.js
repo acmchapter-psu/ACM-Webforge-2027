@@ -35,7 +35,7 @@
 
     registration: {
       // "soon", "open" or "closed"
-      status: "open",
+      status: "soon",
     },
 
     contact: {
