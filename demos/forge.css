@@ -67,7 +67,7 @@ html[lang="ar"] .competition .text { top: 81.5rem; font-size: 3.1rem; line-heigh
 
 .end { position: relative; height: 72rem; }
 .end h2 { position: absolute; inset-inline-start: 6.4rem; top: 8.6rem; font-size: 9.2rem; }
-.end .text { position: absolute; inset-inline-start: 6.6rem; top: 20.6rem; width: 66rem; font-size: 2.1rem; }
+.end .text { position: absolute; inset-inline-start: 6.6rem; top: 20.6rem; width: 80rem; font-size: 2.1rem; }
 .end .btn { position: absolute; inset-inline-start: 6.6rem; top: 30.4rem; padding-inline: 2.8rem; border: 0.3rem solid var(--bone); font-weight: 600; }
 .words { position: absolute; inset-inline: 6.6rem; top: 41rem; display: flex; justify-content: space-between; align-items: center; font-size: 1.8rem; }
 .logos { position: absolute; inset-inline: 12rem; top: 50.6rem; height: 13rem; padding-inline: 4rem; }
