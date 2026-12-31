@@ -1,4 +1,4 @@
-/* Design C: moves the "You are here" dot along the route while scrolling. */
+/* Design B: moves the "You are here" dot along the route while scrolling. */
 (function () {
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const map = document.querySelector(".map");
