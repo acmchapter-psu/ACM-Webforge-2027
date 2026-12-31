@@ -41,25 +41,26 @@ html[lang="en"] .menu, html[lang="en"] .header-register, html[lang="en"] .regist
 .prompt { color: #9d86ff; }
 .cursor { display: inline-block; width: 1rem; height: 2rem; background: var(--teal); vertical-align: -0.3rem; animation: blink 1.2s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.terminal dl > div { margin-top: 4rem; padding-inline-start: 1.6rem; border-inline-start: 0.4rem solid var(--teal); }
-.terminal dl > div:nth-child(n + 3) { border-color: var(--violet); }
+.terminal dl > div { margin-top: 7rem; padding-inline-start: 1.6rem; border-inline-start: 0.4rem solid var(--teal); }
+.terminal dl > div:nth-child(2) { border-color: var(--violet); }
 .terminal dl > div:last-child { border-color: var(--orange); }
-.terminal dt { color: #b9b9b9; font-size: 1.9rem; }
-.terminal dd { font-size: 2.6rem; font-weight: 600; }
-.pitch { position: absolute; inset-inline: 44rem 0; top: 6rem; bottom: 0; padding: 4.4rem 6rem 0 6.6rem; }
-html[lang="ar"] .pitch { padding: 3rem 6.6rem 0 6rem; }
-h1 { font-size: 10.4rem; line-height: 0.96; }
-html[lang="ar"] h1 { font-size: 7.8rem; line-height: 1.4; }
+.terminal dt { color: #b9b9b9; font-size: 2.1rem; }
+.terminal dd { font-size: 3rem; font-weight: 600; }
+.pitch { position: absolute; inset-inline: 44rem 0; top: 6rem; bottom: 0; padding: 6rem 6rem 0 6.6rem; }
+html[lang="ar"] .pitch { padding: 3.6rem 6.6rem 0 6rem; }
+h1 { font-size: 12.8rem; line-height: 0.96; }
+html[lang="ar"] h1 { font-size: 10rem; line-height: 1.35; }
 h1 span:nth-child(n + 3) { display: inline-block; }
 h1 span:nth-child(4) { color: var(--violet); border-bottom: 0.6rem solid var(--orange); line-height: 0.9; }
 html[lang="ar"] h1 span:nth-child(4) { line-height: 1.35; }
-.intro { margin-top: 3.4rem; max-width: 64rem; font-size: 2rem; }
-html[lang="ar"] .intro { margin-top: 2.4rem; }
-.actions { display: flex; align-items: center; gap: 3rem; margin-top: 3rem; }
+.actions { display: flex; align-items: center; gap: 3rem; margin-top: 5rem; }
 .register { height: 7.2rem; padding-inline: 4.4rem; background: var(--ink); color: #fff; font-size: 2.4rem; }
 .schedule { display: inline-flex; align-items: center; min-height: 4.8rem; font-weight: 600; text-underline-offset: 0.6rem; }
 .badge { position: absolute; inset-inline-end: 4.4rem; top: 65.6rem; width: 12.4rem; height: 12.4rem; padding: 0.2rem; border: 0.4rem solid var(--ink); border-radius: 50%; background: var(--orange); box-shadow: calc(0.6rem * var(--dir)) 0.6rem 0 var(--ink); transform: rotate(-10deg); }
 .badge svg { width: 100%; height: 100%; }
+
+.about { padding: 3rem calc(var(--edge) + 10.4rem) 9rem; }
+.intro { max-width: 108rem; font-size: 3rem; }
 
 .workshops { padding: 9rem calc(var(--edge) + 8rem) 11rem; background-color: #fff; border-block: 0.4rem solid var(--ink); }
 .workshops-head { display: flex; justify-content: space-between; align-items: flex-end; }

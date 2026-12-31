@@ -23,10 +23,8 @@ html[lang="ar"] :is(h1, h2, h3, .hot-btn, .format) { line-height: 1.2; }
 .hero { position: relative; height: 90rem; }
 .tilt { position: absolute; inset: 0; transform: rotate(calc(-2.4deg * var(--dir))); transform-origin: 50% 40rem; }
 h1 { position: absolute; inset-inline-start: 6.4rem; top: 17.4rem; font-size: 15.3rem; white-space: nowrap; }
-html[lang="en"] h1 { transform: scaleY(1.24); transform-origin: top; line-height: 0.85; }
-html[lang="ar"] h1 { top: 14.6rem; font-size: 12.4rem; line-height: 1.22; }
-.intro { position: absolute; inset-inline-start: 6.6rem; top: 51.6rem; width: 88rem; font-size: 1.88rem; font-weight: 600; line-height: 1.45; }
-html[lang="ar"] .intro { top: 51rem; font-size: 1.85rem; line-height: 1.6; }
+html[lang="en"] h1 { transform: scaleY(1.5); transform-origin: top; line-height: 0.85; }
+html[lang="ar"] h1 { top: 15.4rem; font-size: 15.4rem; line-height: 1.22; }
 .register { position: absolute; inset-inline-start: 112.2rem; top: 31.8rem; width: 26.4rem; height: 11.2rem; background: var(--ink); color: var(--hot); font-size: 6.6rem; }
 .schedule { position: absolute; inset-inline-start: 112.2rem; top: 45.2rem; width: 26.4rem; font-size: 2.2rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.6rem; }
 .sizes > div { position: absolute; top: 74.6rem; text-align: center; font-size: 2rem; }
@@ -35,9 +33,13 @@ html[lang="ar"] .intro { top: 51rem; font-size: 1.85rem; line-height: 1.6; }
 .sizes > div:nth-child(3) { inset-inline-start: 98.4rem; width: 39.2rem; }
 .sizes dd { font-weight: 600; font-size: 2.4rem; }
 
+.about { position: relative; z-index: 1; padding: 1rem 6.6rem 9rem; }
+.intro { width: 112rem; font-size: 3.2rem; line-height: 1.45; }
+html[lang="ar"] .intro { font-size: 2.9rem; line-height: 1.75; }
+
 .workshops { position: relative; height: 192rem; }
 .workshops h2 { position: absolute; inset-inline-start: 6.4rem; top: 5.6rem; width: 110rem; font-size: 8.8rem; }
-html[lang="ar"] .workshops h2 { top: 7.6rem; font-size: 7.6rem; white-space: nowrap; }
+html[lang="ar"] .workshops h2 { top: 8rem; font-size: 6.6rem; white-space: nowrap; }
 .workshops > p { position: absolute; inset-inline-start: 6.8rem; top: 23.8rem; }
 .workshop { position: absolute; font-size: 2rem; line-height: 1.45; }
 html[lang="ar"] .workshop { line-height: 1.6; }

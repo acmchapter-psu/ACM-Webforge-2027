@@ -60,16 +60,21 @@ html[lang="en"] .when-ar, html[lang="ar"] .when-en { display: none; }
 .poster { position: relative; isolation: isolate; }
 h1 { position: relative; color: var(--green); font-size: calc(var(--w) * 0.18); font-stretch: 112%; line-height: 1.08; mix-blend-mode: multiply; animation: slide-a 1.4s 0.15s cubic-bezier(0.7, 0, 0.2, 1) backwards; }
 h1 span { display: block; white-space: nowrap; }
-html[lang="ar"] h1 { font-size: calc(var(--w) * 0.205); line-height: 1.24; }
+html[lang="ar"] h1 { font-size: calc(var(--w) * 0.187); line-height: 1.22; }
 .ink-circle { position: absolute; top: 0; inset-inline-end: 2%; width: calc(var(--w) * 0.21); aspect-ratio: 1; border-radius: 50%; background: var(--red); mix-blend-mode: multiply; animation: slide-b 1.4s 0.15s cubic-bezier(0.7, 0, 0.2, 1) backwards; }
 @keyframes slide-a { from { transform: translate(5cqw, 1.5cqw); } }
 @keyframes slide-b { from { transform: translate(-5cqw, -2cqw); } }
 .credits { position: relative; margin-top: 1.25rem; padding-top: 0.75rem; border-top: var(--rule); }
-.credits .register { display: flex; margin-top: 1rem; min-height: 4.5rem; font-size: 2.1rem; font-stretch: 100%; background: var(--deep-red); color: var(--paper); border: 0; }
+.credits .register { display: flex; margin-top: 0.25rem; min-height: 4.5rem; font-size: 2.1rem; font-stretch: 100%; background: var(--deep-red); color: var(--paper); border: 0; }
 .text-link { display: inline-flex; align-items: center; min-height: 3rem; font-weight: 600; text-underline-offset: 0.3em; }
 dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding-block: 0.5rem; border-top: 2px solid var(--ink); }
 dl > div:last-child { border-bottom: var(--rule); }
 dd { font-weight: 600; }
+
+/* What WebForge is, kept off the first screen */
+.about { padding: 0 var(--side) 3rem; }
+.intro { padding-top: 1.25rem; border-top: 2px solid var(--ink); font-size: clamp(1.25rem, 0.9rem + 1.4cqw, 2.4rem); line-height: 1.4; }
+html[lang="ar"] .intro { line-height: 1.7; }
 
 /* Workshops: three numerals printed over each other */
 .workshops { position: relative; padding: 2.5rem var(--side) 3.5rem; }
@@ -135,11 +140,14 @@ html[lang="ar"] .competition h2 { font-size: 23cqw; line-height: 1.2; }
   .brand { margin-inline-end: 0; }
   #menu-button { display: none; }
 
-  .hero { --w: calc(940 * var(--u)); display: grid; grid-template-columns: var(--w) calc(302 * var(--u)); justify-content: space-between; padding-block: calc(24 * var(--u)) calc(70 * var(--u)); }
+  .hero { --w: calc(1000 * var(--u)); min-height: calc(100vh - 7rem); align-content: center; display: grid; grid-template-columns: var(--w) calc(302 * var(--u)); justify-content: space-between; padding-block: calc(24 * var(--u)) calc(70 * var(--u)); }
   .credits { margin-top: 0; align-self: start; line-height: 1.45; }
   html[lang="ar"] .credits { line-height: 1.65; }
   .credits .register { min-height: 5rem; font-size: calc(44 * var(--u)); }
   .ink-circle { top: calc(-6 * var(--u)); inset-inline-end: calc(4 * var(--u)); width: calc(180 * var(--u)); }
+
+  .about { padding-bottom: calc(60 * var(--u)); }
+  .intro { padding-inline-end: calc(200 * var(--u)); }
 
   .workshops { height: calc(1660 * var(--u)); padding-block: 0; background: linear-gradient(90deg, #d8d2c2 50%, #fffdf6 0) calc(480 * var(--u)) 0 / 4px 100% no-repeat, linear-gradient(90deg, #d8d2c2 50%, #fffdf6 0) calc(960 * var(--u)) 0 / 4px 100% no-repeat; }
   .workshops-head { display: grid; grid-template-columns: calc(1000 * var(--u)) calc(298 * var(--u)); justify-content: space-between; padding-top: calc(36 * var(--u)); }
