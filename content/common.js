@@ -42,16 +42,16 @@ WebForge.addText({
   },
   "competitionDay.title": { en: "Competition day", ar: "يوم المسابقة" },
   "workshop1.summary": {
-    en: "Learn to read a brief, map an app and design its screens.",
-    ar: "تعلّم كيف تقرأ المتطلبات، وترسم مخطط التطبيق، وتصمّم شاشاته.",
+    en: "Learn how to turn a brief into a plan for an app, then design its screens.",
+    ar: "تعلّم كيف تحوّل المتطلبات إلى خطة للتطبيق، وبعدها تصمّم شاشاته.",
   },
   "workshop2.summary": {
-    en: "See how to build a small practice app with an AI assistant, add sign-in and a database, and fix what breaks.",
-    ar: "شوف كيف تبني تطبيقًا تدريبيًا صغيرًا بمساعدة الذكاء الاصطناعي، وتضيف له تسجيل الدخول وقاعدة بيانات، وتصلّح الأخطاء.",
+    en: "We build a small practice app with an AI assistant, including sign-in and a database. Things will break, so you'll also see how to fix them.",
+    ar: "نبني تطبيقًا تدريبيًا صغيرًا بمساعدة الذكاء الاصطناعي، فيه تسجيل دخول وقاعدة بيانات. وأكيد بتطلع أخطاء، فبتشوف كيف نصلّحها.",
   },
   "workshop3.summary": {
-    en: "Learn to put an app online, give it a web address and test its speed.",
-    ar: "تعلّم كيف تنشر تطبيقًا على رابط خاص فيه، وتختبر سرعته.",
+    en: "Learn how to put an app online at its own web address, then test how fast it loads.",
+    ar: "تعلّم كيف تنشر تطبيقًا على رابط خاص فيه، وبعدها تقيس سرعته.",
   },
 
   "notFound.title": { en: "Page not found", ar: "الصفحة غير موجودة" },
@@ -61,7 +61,7 @@ WebForge.addText({
   },
   "notFound.link": { en: "Go to the home page", ar: "ارجع للصفحة الرئيسية" },
   "workshops.separate": {
-    en: "Each workshop is a separate lesson built around a small example. Follow along on your laptop, or just watch.",
-    ar: "كل ورشة درس مستقل على مثال صغير. طبّق معنا على لابتوبك، أو تابع بس.",
+    en: "Each workshop has its own topic and a small example to go with it. Follow along on your laptop, or just watch.",
+    ar: "كل ورشة لها موضوعها ومثالها الصغير. طبّق معنا على لابتوبك، أو تابع بس.",
   },
 });
