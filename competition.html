@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <!-- shared:head -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (function (h) {
+        h.classList.add("js");
+        var l;
+        try {
+          l =
+            new URLSearchParams(location.search).get("lang") ||
+            localStorage.getItem("webforge-language");
+        } catch (e) {}
+        if (l === "ar") {
+          h.lang = "ar";
+          h.dir = "rtl";
+          h.classList.add("lang-pending");
+          setTimeout(function () {
+            h.classList.remove("lang-pending");
+          }, 3000);
+        } else {
+          var f = document.createElement("link");
+          f.rel = "preload";
+          f.as = "font";
+          f.type = "font/woff2";
+          f.crossOrigin = "";
+          f.href = "assets/fonts/plex-latin-400.woff2";
+          document.head.append(f);
+        }
+      })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="assets/styles/site.css" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/icon-180.png" />
+    <!-- /shared:head -->
+    <title data-i18n="nav.competition">Competition</title>
+    <meta
+      name="description"
+      content="You or your team build a new app from scratch in one day, then present it to the judges. Nothing you make in the workshops carries over."
+      data-i18n-content="competition.intro"
+    />
+    <meta
+      property="og:title"
+      content="Competition"
+      data-i18n-content="nav.competition"
+    />
+    <meta
+      property="og:description"
+      content="You or your team build a new app from scratch in one day, then present it to the judges. Nothing you make in the workshops carries over."
+      data-i18n-content="competition.intro"
+    />
+    <script defer fetchpriority="high" src="js/language.js"></script>
+    <script defer fetchpriority="high" src="content/facts.js"></script>
+    <script defer fetchpriority="high" src="content/common.js"></script>
+    <script defer fetchpriority="high" src="content/competition.js"></script>
+    <script defer fetchpriority="high" src="js/site.js"></script>
+  </head>
+  <body>
+    <!-- shared:header -->
+    <a class="skip" href="#main" data-i18n="site.skip">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="home.html" data-i18n="site.name"
+          >WebForge 2027</a
+        >
+        <nav
+          id="menu"
+          class="menu"
+          aria-label="Main menu"
+          data-i18n-aria-label="site.menuLabel"
+        >
+          <ul>
+            <li><a href="home.html" data-i18n="nav.home">Home</a></li>
+            <li>
+              <a href="workshops.html" data-i18n="nav.workshops">Workshops</a>
+            </li>
+            <li>
+              <a
+                href="competition.html"
+                aria-current="page"
+                data-i18n="nav.competition"
+                >Competition</a
+              >
+            </li>
+            <li><a href="rules.html" data-i18n="nav.rules">Rules</a></li>
+            <li><a href="faq.html" data-i18n="nav.faq">FAQ</a></li>
+            <li><a href="team.html" data-i18n="nav.team">Team</a></li>
+            <li class="sm:hidden">
+              <a href="register.html" data-i18n="nav.register">Register</a>
+            </li>
+          </ul>
+        </nav>
+        <button id="language-button" class="btn-quiet needs-js" type="button">
+          <span lang="ar" class="when-en">العربية</span
+          ><span lang="en" class="when-ar">English</span>
+        </button>
+        <button
+          id="menu-button"
+          class="btn-quiet menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu"
+          data-i18n="site.menu"
+        >
+          Menu
+        </button>
+        <a
+          class="btn header-register"
+          href="register.html"
+          data-i18n="nav.register"
+          >Register</a
+        >
+      </div>
+    </header>
+    <!-- /shared:header -->
+    <main id="main" class="wrap" tabindex="-1">
+      <div class="page-head">
+        <h1 data-i18n="nav.competition">Competition</h1>
+        <p class="intro" data-i18n="competition.intro">
+          You or your team build a new app from scratch in one day, then present
+          it to the judges. Nothing you make in the workshops carries over.
+        </p>
+        <dl class="facts mt-8">
+          <div>
+            <dt data-i18n="label.date">Date</dt>
+            <dd data-fact="competition.date">To be announced</dd>
+          </div>
+          <div>
+            <dt data-i18n="label.time">Time</dt>
+            <dd data-fact="competition.time">To be announced</dd>
+          </div>
+          <div>
+            <dt data-i18n="label.place">Place</dt>
+            <dd data-fact="competition.venue">To be announced</dd>
+          </div>
+          <div>
+            <dt data-i18n="label.format">Format</dt>
+            <dd data-fact="competition.format">One day, in person</dd>
+          </div>
+          <div>
+            <dt data-i18n="label.teams">Teams</dt>
+            <dd data-fact="team.size">1 to 4 people</dd>
+          </div>
+        </dl>
+      </div>
+      <section class="section">
+        <h2 data-i18n="competition.howTitle">How the day works</h2>
+        <ol class="rows">
+          <li>
+            <h3 data-i18n="competition.step1">Get the brief</h3>
+            <p class="text" data-i18n="competition.step1Text">
+              All teams receive the same one at the same time. It stays secret
+              until then.
+            </p>
+          </li>
+          <li>
+            <h3 data-i18n="competition.step2">Plan and build</h3>
+            <p class="text" data-i18n="competition.step2Text">
+              Draw your plan in Excalidraw, then build. How you split the work
+              is up to you.
+            </p>
+          </li>
+          <li>
+            <h3 data-i18n="competition.step3">Handle the change</h3>
+            <p class="text" data-i18n="competition.step3Text">
+              Partway through, every team gets a new requirement. Update the app
+              you already have to meet it.
+            </p>
+          </li>
+          <li>
+            <h3 data-i18n="competition.step4">Submit and present</h3>
+            <p class="text" data-i18n="competition.step4Text">
+              Hand in before the deadline, then show the judges how the app
+              works. They judge the version you had at the deadline.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section class="section">
+        <h2 data-i18n="competition.bringTitle">What to bring</h2>
+        <ul class="bullets">
+          <li data-i18n="competition.bring1">
+            Your own laptop and its charger
+          </li>
+          <li data-i18n="competition.bring2">
+            Access to your email, GitHub, Firebase, Vercel and Cloudflare
+            accounts
+          </li>
+          <li data-i18n="competition.bring3">
+            VS Code, Git and Node.js, already installed
+          </li>
+        </ul>
+      </section>
+      <section class="section">
+        <h2 data-i18n="competition.submitTitle">What to submit</h2>
+        <ul class="bullets">
+          <li data-i18n="competition.submit1">
+            A public link to the working app. You do not need to buy a domain.
+          </li>
+          <li data-i18n="competition.submit2">Its GitHub repository</li>
+          <li data-i18n="competition.submit3">Your Excalidraw plan</li>
+          <li data-i18n="competition.submit4">
+            Proof that the site is set up in Google Search Console. It does not
+            have to appear in search yet.
+          </li>
+          <li data-i18n="competition.submit5">
+            Your PageSpeed Insights result
+          </li>
+        </ul>
+        <p class="text mt-6" data-i18n="competition.submitNote">
+          The app needs working sign-in with Firebase, data that stays saved,
+          the features in the brief and the change made during the day. Keep it
+          online while the judges are testing it.
+        </p>
+      </section>
+      <section class="section">
+        <h2 data-i18n="competition.judgingTitle">How it is judged</h2>
+        <p class="text mb-6" data-i18n="competition.judgingIntro">
+          Every team is scored out of 100 with the same criteria. Judges may
+          open the app, test it and ask how you built it.
+        </p>
+        <ul class="rows">
+          <li>
+            <h3>
+              <span dir="ltr">20%</span>
+              <span data-i18n="competition.judge1">Features</span>
+            </h3>
+            <p class="text" data-i18n="competition.judge1Text">
+              Does the app do what the brief asks, without errors?
+            </p>
+          </li>
+          <li>
+            <h3>
+              <span dir="ltr">20%</span>
+              <span data-i18n="competition.judge2">Technical work</span>
+            </h3>
+            <p class="text" data-i18n="competition.judge2Text">
+              How well do sign-in, saved data and the app's logic work, and how
+              well did you use GitHub?
+            </p>
+          </li>
+          <li>
+            <h3>
+              <span dir="ltr">20%</span>
+              <span data-i18n="competition.judge3">Solving problems</span>
+            </h3>
+            <p class="text" data-i18n="competition.judge3Text">
+              How did you deal with bugs and with the changed requirement?
+            </p>
+          </li>
+          <li>
+            <h3>
+              <span dir="ltr">15%</span>
+              <span data-i18n="competition.judge4">Design</span>
+            </h3>
+            <p class="text" data-i18n="competition.judge4Text">
+              Is it clear and easy to use, on a phone as well as a laptop?
+            </p>
+          </li>
+          <li>
+            <h3>
+              <span dir="ltr">10%</span>
+              <span data-i18n="competition.judge5">Planning</span>
+            </h3>
+            <p class="text" data-i18n="competition.judge5Text">
+              Can you explain your Excalidraw plan and how the parts connect?
+            </p>
+          </li>
+          <li>
+            <h3>
+              <span dir="ltr">10%</span>
+              <span data-i18n="competition.judge6">Publishing and speed</span>
+            </h3>
+            <p class="text" data-i18n="competition.judge6Text">
+              Is the app online, ready for search engines and tested with
+              PageSpeed Insights?
+            </p>
+          </li>
+          <li>
+            <h3>
+              <span dir="ltr">5%</span>
+              <span data-i18n="competition.judge7">Presentation</span>
+            </h3>
+            <p class="text" data-i18n="competition.judge7Text">
+              Can you show the app and explain your decisions clearly?
+            </p>
+          </li>
+        </ul>
+        <p class="mt-6">
+          <a class="link" href="rules.html" data-i18n="competition.readRules"
+            >Read the rules</a
+          >
+        </p>
+      </section>
+    </main>
+    <!-- shared:footer -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <p data-i18n="site.organizedBy">
+          Organized by the ACM student chapter at Prince Sultan University
+        </p>
+        <p>
+          <a
+            class="link"
+            href="https://acmchapter-psu.github.io/acm-psu-website/contact.html"
+            data-fact-href="contact.url"
+            data-i18n="site.contact"
+            >Contact the club</a
+          >
+          <span data-i18n="site.orEmail">or email</span>
+          <a
+            class="link"
+            dir="ltr"
+            href="mailto:acmchapter@psu.edu.sa"
+            data-fact-href="contact.mailto"
+            data-fact="contact.email"
+            >acmchapter@psu.edu.sa</a
+          >
+        </p>
+        <div class="logos">
+          <img
+            src="assets/acm-logo.webp"
+            width="56"
+            height="56"
+            alt="ACM student chapter"
+            data-i18n-alt="logo.acm"
+            loading="lazy"
+          />
+          <img
+            src="assets/ccis-logo.webp"
+            width="174"
+            height="44"
+            alt="College of Computer and Information Sciences"
+            data-i18n-alt="logo.ccis"
+            loading="lazy"
+          />
+          <img
+            src="assets/psu-logo.webp"
+            width="178"
+            height="56"
+            alt="Prince Sultan University"
+            data-i18n-alt="logo.psu"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </footer>
+    <!-- /shared:footer -->
+  </body>
+</html>

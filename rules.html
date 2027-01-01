@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <!-- shared:head -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (function (h) {
+        h.classList.add("js");
+        var l;
+        try {
+          l =
+            new URLSearchParams(location.search).get("lang") ||
+            localStorage.getItem("webforge-language");
+        } catch (e) {}
+        if (l === "ar") {
+          h.lang = "ar";
+          h.dir = "rtl";
+          h.classList.add("lang-pending");
+          setTimeout(function () {
+            h.classList.remove("lang-pending");
+          }, 3000);
+        } else {
+          var f = document.createElement("link");
+          f.rel = "preload";
+          f.as = "font";
+          f.type = "font/woff2";
+          f.crossOrigin = "";
+          f.href = "assets/fonts/plex-latin-400.woff2";
+          document.head.append(f);
+        }
+      })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="assets/styles/site.css" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/icon-180.png" />
+    <!-- /shared:head -->
+    <title data-i18n="nav.rules">Rules</title>
+    <meta
+      name="description"
+      content="Use AI and any public tools you like. These rules keep the competition fair."
+      data-i18n-content="rules.intro"
+    />
+    <meta property="og:title" content="Rules" data-i18n-content="nav.rules" />
+    <meta
+      property="og:description"
+      content="Use AI and any public tools you like. These rules keep the competition fair."
+      data-i18n-content="rules.intro"
+    />
+    <script defer fetchpriority="high" src="js/language.js"></script>
+    <script defer fetchpriority="high" src="content/facts.js"></script>
+    <script defer fetchpriority="high" src="content/common.js"></script>
+    <script defer fetchpriority="high" src="content/rules.js"></script>
+    <script defer fetchpriority="high" src="js/site.js"></script>
+  </head>
+  <body>
+    <!-- shared:header -->
+    <a class="skip" href="#main" data-i18n="site.skip">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="home.html" data-i18n="site.name"
+          >WebForge 2027</a
+        >
+        <nav
+          id="menu"
+          class="menu"
+          aria-label="Main menu"
+          data-i18n-aria-label="site.menuLabel"
+        >
+          <ul>
+            <li><a href="home.html" data-i18n="nav.home">Home</a></li>
+            <li>
+              <a href="workshops.html" data-i18n="nav.workshops">Workshops</a>
+            </li>
+            <li>
+              <a href="competition.html" data-i18n="nav.competition"
+                >Competition</a
+              >
+            </li>
+            <li>
+              <a href="rules.html" aria-current="page" data-i18n="nav.rules"
+                >Rules</a
+              >
+            </li>
+            <li><a href="faq.html" data-i18n="nav.faq">FAQ</a></li>
+            <li><a href="team.html" data-i18n="nav.team">Team</a></li>
+            <li class="sm:hidden">
+              <a href="register.html" data-i18n="nav.register">Register</a>
+            </li>
+          </ul>
+        </nav>
+        <button id="language-button" class="btn-quiet needs-js" type="button">
+          <span lang="ar" class="when-en">العربية</span
+          ><span lang="en" class="when-ar">English</span>
+        </button>
+        <button
+          id="menu-button"
+          class="btn-quiet menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu"
+          data-i18n="site.menu"
+        >
+          Menu
+        </button>
+        <a
+          class="btn header-register"
+          href="register.html"
+          data-i18n="nav.register"
+          >Register</a
+        >
+      </div>
+    </header>
+    <!-- /shared:header -->
+    <main id="main" class="wrap" tabindex="-1">
+      <div class="page-head">
+        <h1 data-i18n="nav.rules">Rules</h1>
+        <p class="intro" data-i18n="rules.intro">
+          Use AI and any public tools you like. These rules keep the competition
+          fair.
+        </p>
+      </div>
+      <section class="section">
+        <h2 data-i18n="rules.aiTitle">Using AI</h2>
+        <p class="text mb-4" data-i18n="rules.aiText">
+          AI can write part or all of your app, and you can use any provider.
+          What matters is the plan you pay for:
+        </p>
+        <ul class="bullets">
+          <li data-i18n="rules.aiFree">Free plans are allowed.</li>
+          <li data-i18n="rules.aiStandard">
+            Standard paid plans are allowed, such as ChatGPT Plus.
+          </li>
+          <li data-i18n="rules.aiTop">
+            The most expensive plans are not allowed, such as ChatGPT Pro.
+          </li>
+        </ul>
+        <p class="text mt-4" data-i18n="rules.aiAsk">
+          Plan names differ between companies. If you are not sure about yours,
+          ask an organizer before competition day.
+        </p>
+      </section>
+      <section class="section">
+        <h2 data-i18n="rules.listTitle">The rules</h2>
+        <ul class="rows rows-wide">
+          <li>
+            <h3>
+              1. <span data-i18n="rules.r1">Stay within the AI plan limit</span>
+            </h3>
+            <p class="text" data-i18n="rules.r1Text">
+              Do not use a top-tier AI plan, or any model or feature the
+              organizers have ruled out.
+            </p>
+          </li>
+          <li>
+            <h3>
+              2.
+              <span data-i18n="rules.r2"
+                >No help from people outside your team</span
+              >
+            </h3>
+            <p class="text" data-i18n="rules.r2Text">
+              During the competition, only your registered teammates can help
+              you with code, design or ideas. AI help is fine.
+            </p>
+          </li>
+          <li>
+            <h3>
+              3.
+              <span data-i18n="rules.r3"
+                >Do not share work with other teams</span
+              >
+            </h3>
+            <p class="text" data-i18n="rules.r3Text">
+              This includes code, prompts, fixes and plans for the challenge.
+            </p>
+          </li>
+          <li>
+            <h3>
+              4.
+              <span data-i18n="rules.r4">Start when the brief is released</span>
+            </h3>
+            <p class="text" data-i18n="rules.r4Text">
+              You can practise beforehand, but do not start on the challenge
+              itself before then.
+            </p>
+          </li>
+          <li>
+            <h3>
+              5.
+              <span data-i18n="rules.r5"
+                >Submit something you built that day</span
+              >
+            </h3>
+            <p class="text" data-i18n="rules.r5Text">
+              Do not submit an old project or another team's work. Public
+              libraries, frameworks and documentation are fine.
+            </p>
+          </li>
+          <li>
+            <h3>6. <span data-i18n="rules.r6">Deal with the change</span></h3>
+            <p class="text" data-i18n="rules.r6Text">
+              When the new requirement arrives, update your app to meet it. You
+              cannot skip it.
+            </p>
+          </li>
+          <li>
+            <h3>
+              7. <span data-i18n="rules.r7">Leave other teams' work alone</span>
+            </h3>
+            <p class="text" data-i18n="rules.r7Text">
+              Do not open, change or disrupt their app, repository, accounts,
+              files or computers.
+            </p>
+          </li>
+          <li>
+            <h3>
+              8.
+              <span data-i18n="rules.r8"
+                >Use only your own accounts and keys</span
+              >
+            </h3>
+            <p class="text" data-i18n="rules.r8Text">
+              Do not look for or use another person's passwords, API keys or
+              private resources.
+            </p>
+          </li>
+          <li>
+            <h3>
+              9. <span data-i18n="rules.r9">Be honest about your work</span>
+            </h3>
+            <p class="text" data-i18n="rules.r9Text">
+              Tell the judges truthfully what you built, who did it, when it was
+              done and what does not work.
+            </p>
+          </li>
+          <li>
+            <h3>10. <span data-i18n="rules.r10">Stop at the deadline</span></h3>
+            <p class="text" data-i18n="rules.r10Text">
+              Do not change your submission after the deadline unless an
+              organizer tells you that you can.
+            </p>
+          </li>
+          <li>
+            <h3>
+              11. <span data-i18n="rules.r11">Do not look for loopholes</span>
+            </h3>
+            <p class="text" data-i18n="rules.r11Text">
+              Using unclear wording to get an unfair advantage counts as
+              breaking the rules.
+            </p>
+          </li>
+        </ul>
+      </section>
+      <section class="section">
+        <h2 data-i18n="rules.askTitle">Not sure if something is allowed?</h2>
+        <p class="text mb-4" data-i18n="rules.askText">
+          If no rule forbids it, it is generally fine. Ask an organizer first if
+          you have any doubt.
+        </p>
+        <p>
+          <a
+            class="link"
+            href="https://acmchapter-psu.github.io/acm-psu-website/contact.html"
+            data-fact-href="contact.url"
+            data-i18n="site.contact"
+            >Contact the club</a
+          >
+          <span data-i18n="site.orEmail">or email</span>
+          <a
+            class="link"
+            dir="ltr"
+            href="mailto:acmchapter@psu.edu.sa"
+            data-fact-href="contact.mailto"
+            data-fact="contact.email"
+            >acmchapter@psu.edu.sa</a
+          >
+        </p>
+      </section>
+    </main>
+    <!-- shared:footer -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <p data-i18n="site.organizedBy">
+          Organized by the ACM student chapter at Prince Sultan University
+        </p>
+        <p>
+          <a
+            class="link"
+            href="https://acmchapter-psu.github.io/acm-psu-website/contact.html"
+            data-fact-href="contact.url"
+            data-i18n="site.contact"
+            >Contact the club</a
+          >
+          <span data-i18n="site.orEmail">or email</span>
+          <a
+            class="link"
+            dir="ltr"
+            href="mailto:acmchapter@psu.edu.sa"
+            data-fact-href="contact.mailto"
+            data-fact="contact.email"
+            >acmchapter@psu.edu.sa</a
+          >
+        </p>
+        <div class="logos">
+          <img
+            src="assets/acm-logo.webp"
+            width="56"
+            height="56"
+            alt="ACM student chapter"
+            data-i18n-alt="logo.acm"
+            loading="lazy"
+          />
+          <img
+            src="assets/ccis-logo.webp"
+            width="174"
+            height="44"
+            alt="College of Computer and Information Sciences"
+            data-i18n-alt="logo.ccis"
+            loading="lazy"
+          />
+          <img
+            src="assets/psu-logo.webp"
+            width="178"
+            height="56"
+            alt="Prince Sultan University"
+            data-i18n-alt="logo.psu"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </footer>
+    <!-- /shared:footer -->
+  </body>
+</html>

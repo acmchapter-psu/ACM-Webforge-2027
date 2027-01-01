@@ -1,0 +1,351 @@
+/* Design A: Forge. A steel plate that heats up, a workbench and a glowing bar. */
+@font-face {
+  font-family: "Steel";
+  font-weight: 900;
+  font-display: swap;
+  src: url("fonts/big-shoulders-900.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Steel Arabic";
+  font-weight: 900;
+  font-display: swap;
+  src: url("fonts/changa-arabic-800.woff2") format("woff2");
+  unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Text";
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/barlow-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Text";
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/barlow-600.woff2") format("woff2");
+}
+
+:root {
+  --focus: #ede8de;
+  --ink: #17181a;
+  --bone: #ede8de;
+  --hot: #ff4a12;
+}
+html {
+  background: var(--ink);
+}
+body {
+  color: var(--bone);
+  font-family: "Text Arabic", "Text", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+h1,
+h2,
+h3,
+.brand,
+.hot-btn,
+.format {
+  font-family: "Steel Arabic", "Steel", Impact, Tahoma, sans-serif;
+  font-weight: 900;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+html[lang="ar"] :is(h1, h2, h3, .hot-btn, .format) {
+  line-height: 1.2;
+}
+.punch {
+  color: #1a1c1f;
+  text-shadow:
+    0 0.3rem 0 #e9ecee,
+    0 -0.2rem 0 #4a4f54;
+}
+.cut {
+  text-shadow: 0 0.5rem 0 #060607;
+}
+.hot-btn {
+  background: var(--hot);
+  color: var(--ink);
+}
+.steel {
+  color: #141517;
+  --focus: #141517;
+}
+
+.site-header {
+  position: absolute;
+  z-index: 5;
+  inset-inline: 5.6rem;
+  top: 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  font-size: 1.7rem;
+}
+.brand {
+  font-size: 3.4rem;
+  text-decoration: none;
+}
+.menu {
+  margin-inline: 1.6rem auto;
+}
+.menu ul {
+  gap: 3rem;
+}
+.header-register {
+  min-height: 4.6rem;
+  padding-inline: 2.6rem;
+  font-size: 2.6rem;
+}
+
+.hero {
+  position: relative;
+  height: 90rem;
+}
+.tilt {
+  position: absolute;
+  inset: 0;
+  transform: rotate(calc(-2.4deg * var(--dir)));
+  transform-origin: 50% 40rem;
+}
+h1 {
+  position: absolute;
+  inset-inline-start: 6.4rem;
+  top: 17.4rem;
+  font-size: 15.3rem;
+  white-space: nowrap;
+}
+html[lang="en"] h1 {
+  transform: scaleY(1.5);
+  transform-origin: top;
+  line-height: 0.85;
+}
+html[lang="ar"] h1 {
+  top: 15.4rem;
+  font-size: 15.4rem;
+  line-height: 1.22;
+}
+.register {
+  position: absolute;
+  inset-inline-start: 112.2rem;
+  top: 31.8rem;
+  width: 26.4rem;
+  height: 11.2rem;
+  background: var(--ink);
+  color: var(--hot);
+  font-size: 6.6rem;
+}
+.schedule {
+  position: absolute;
+  inset-inline-start: 112.2rem;
+  top: 45.2rem;
+  width: 26.4rem;
+  font-size: 2.2rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.6rem;
+}
+.sizes > div {
+  position: absolute;
+  top: 74.6rem;
+  text-align: center;
+  font-size: 2rem;
+}
+.sizes > div:nth-child(1) {
+  inset-inline-start: 6.4rem;
+  width: 40.4rem;
+}
+.sizes > div:nth-child(2) {
+  inset-inline-start: 50rem;
+  width: 45.2rem;
+}
+.sizes > div:nth-child(3) {
+  inset-inline-start: 98.4rem;
+  width: 39.2rem;
+}
+.sizes dd {
+  font-weight: 600;
+  font-size: 2.4rem;
+}
+
+.about {
+  position: relative;
+  z-index: 1;
+  padding: 1rem 6.6rem 9rem;
+}
+.intro {
+  width: 112rem;
+  font-size: 3.2rem;
+  line-height: 1.45;
+}
+html[lang="ar"] .intro {
+  font-size: 2.9rem;
+  line-height: 1.75;
+}
+
+.workshops {
+  position: relative;
+  height: 192rem;
+}
+.workshops h2 {
+  position: absolute;
+  inset-inline-start: 6.4rem;
+  top: 5.6rem;
+  width: 110rem;
+  font-size: 8.8rem;
+}
+html[lang="ar"] .workshops h2 {
+  top: 8rem;
+  font-size: 6.6rem;
+  white-space: nowrap;
+}
+.workshops > p {
+  position: absolute;
+  inset-inline-start: 6.8rem;
+  top: 23.8rem;
+}
+.workshop {
+  position: absolute;
+  font-size: 2rem;
+  line-height: 1.45;
+}
+html[lang="ar"] .workshop {
+  line-height: 1.6;
+}
+.workshop h3 {
+  font-size: 7.2rem;
+}
+html[lang="ar"] .workshop h3 {
+  font-size: 5rem;
+  line-height: 1.3;
+}
+.workshop h3 span:first-child {
+  font-size: 3.4rem;
+  line-height: 1.3;
+}
+html[lang="ar"] .workshop h3 span:first-child {
+  font-size: 2.8rem;
+}
+.workshop h3 a {
+  text-decoration: none;
+}
+.workshop h3 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.4rem;
+  text-underline-offset: 0.12em;
+}
+.workshop p {
+  margin-top: 1.6rem;
+}
+.workshop p:not(.when) {
+  font-weight: 600;
+}
+.w1 {
+  inset-inline-start: 12rem;
+  top: 41rem;
+  width: 40rem;
+}
+.w2 {
+  inset-inline-start: 110rem;
+  top: 48rem;
+  width: 29rem;
+}
+.w3 {
+  inset-inline-start: 54rem;
+  top: 130rem;
+  width: 38rem;
+}
+html[lang="ar"] .w3 {
+  top: 127rem;
+}
+
+.competition {
+  position: relative;
+  height: 268rem;
+}
+.competition h2 {
+  position: absolute;
+  inset-inline-start: 6.4rem;
+  top: 10rem;
+  font-size: 24.8rem;
+  line-height: 0.82;
+}
+html[lang="ar"] .competition h2 {
+  top: 7rem;
+  font-size: 19rem;
+  line-height: 1.05;
+}
+.competition .text {
+  position: absolute;
+  inset-inline-start: 12rem;
+  top: 83.6rem;
+  width: 101rem;
+  font-size: 3.4rem;
+  line-height: 1.4;
+}
+html[lang="ar"] .competition .text {
+  top: 81.5rem;
+  font-size: 3.1rem;
+  line-height: 1.7;
+}
+.brackets {
+  position: absolute;
+  inset-inline: 46rem;
+  top: 200rem;
+  height: 38rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3.6rem;
+  text-align: center;
+}
+.format {
+  font-size: 9.6rem;
+}
+.brackets .btn {
+  padding: 1.2rem 2.8rem;
+  border: 0.3rem solid var(--bone);
+  font-size: 2.2rem;
+  font-weight: 600;
+}
+
+.end {
+  position: relative;
+  height: 72rem;
+}
+.end h2 {
+  position: absolute;
+  inset-inline-start: 6.4rem;
+  top: 8.6rem;
+  font-size: 9.2rem;
+}
+.end .text {
+  position: absolute;
+  inset-inline-start: 6.6rem;
+  top: 20.6rem;
+  width: 80rem;
+  font-size: 2.1rem;
+}
+.end .btn {
+  position: absolute;
+  inset-inline-start: 6.6rem;
+  top: 30.4rem;
+  padding-inline: 2.8rem;
+  border: 0.3rem solid var(--bone);
+  font-weight: 600;
+}
+.words {
+  position: absolute;
+  inset-inline: 6.6rem;
+  top: 41rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.8rem;
+}
+.logos {
+  position: absolute;
+  inset-inline: 12rem;
+  top: 50.6rem;
+  height: 13rem;
+  padding-inline: 4rem;
+}
