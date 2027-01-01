@@ -78,6 +78,7 @@ ACM-Webforge-2027/
 ├── content/             Event facts and all text, in both languages
 ├── demos/               Draft designs, not published
 ├── js/                  Language switch, menu, FAQ search and registration
+├── registration/        The Google Apps Script that saves registrations
 ├── tests/               Automated tests
 ├── tools/               The sync and check commands
 ├── workshop-content/    Slides and checklists, added before each workshop
@@ -102,7 +103,7 @@ To look at the site, open `home.html` in a browser. To change it, install [Node.
 - **The menu or footer:** edit `tools/shell.js`, then run `npm run sync`.
 - **Colours, fonts and spacing:** edit `assets/styles/input.css`, then run `npm run build:css`.
 - **Workshop files:** put them in `workshop-content/workshop-1`, `workshop-2` or `workshop-3`. Then replace the two placeholder lines under "Workshop files" on that workshop's page with links.
-- **Registration:** `js/registration-backend.js` is a test version that saves nothing. Its first comment explains what a real one has to do. Connect a real one before opening registration in `content/facts.js`.
+- **Registration:** the form adds a row to the `Webforge_262` tab of the club's Google Sheet. `js/registration-backend.js` sends it and `registration/apps-script.gs` receives it. The script runs in the club's Google account, so a change to that file only takes effect once it is pasted there and deployed as a new version. Open or close the form in `content/facts.js`.
 
 Run `npm run check` and `npm test` before you commit.
 

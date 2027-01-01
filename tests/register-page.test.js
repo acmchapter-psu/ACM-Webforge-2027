@@ -24,7 +24,12 @@ function openPage(prepare = () => {}) {
       window.WebForge.facts.registration.status = "open";
       prepare(window.WebForge);
     }
-    window.eval(fs.readFileSync(path.join(root, script), "utf8"));
+    // The real backend would post to the club's sheet, so the page gets a fake one.
+    const file =
+      script === "js/registration-backend.js"
+        ? "tests/fake-backend.js"
+        : script;
+    window.eval(fs.readFileSync(path.join(root, file), "utf8"));
   }
   const byId = (id) => window.document.getElementById(id);
   return {
