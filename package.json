@@ -6,7 +6,7 @@
     "watch:css": "tailwindcss -i ./assets/styles/input.css -o ./assets/styles/site.css --watch",
     "sync": "node tools/sync.js",
     "check": "node tools/check.js",
-    "test": "node --test tests/"
+    "test": "node --test"
   },
   "devDependencies": {
     "jsdom": "26.1.0",
