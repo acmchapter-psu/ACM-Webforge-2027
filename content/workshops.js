@@ -1,6 +1,9 @@
 WebForge.addText({
   "workshops.all": { en: "All workshops", ar: "كل الورش" },
-  "workshops.beforeTitle": { en: "If you want to follow along", ar: "إذا تبي تطبّق معنا" },
+  "workshops.beforeTitle": {
+    en: "If you want to follow along",
+    ar: "إذا تبي تطبّق معنا",
+  },
   "workshops.beforeText": {
     en: "Each workshop's page lists the tools it uses. Install them and create your accounts beforehand, so you do not fall behind during the lesson.",
     ar: "صفحة كل ورشة فيها الأدوات اللي نستخدمها. ثبّتها وسوِّ حساباتك قبل الورشة، عشان ما تتأخر عن الدرس.",
@@ -33,7 +36,10 @@ WebForge.addText({
     en: "List who uses the app, what they need to do and what it has to store.",
     ar: "اكتب مين بيستخدم التطبيق، ووش يحتاج يسوي، ووش البيانات اللي لازم تنحفظ.",
   },
-  "workshop1.step2": { en: "Map the app in Excalidraw", ar: "ارسم مخطط التطبيق في Excalidraw" },
+  "workshop1.step2": {
+    en: "Map the app in Excalidraw",
+    ar: "ارسم مخطط التطبيق في Excalidraw",
+  },
   "workshop1.step2Text": {
     en: "Draw the pages and what happens when someone uses them.",
     ar: "ارسم الصفحات ووش يصير لما أحد يستخدمها.",
@@ -56,7 +62,10 @@ WebForge.addText({
     en: "Find your way around a project, run it on your laptop and read the errors in the terminal.",
     ar: "تعرّف على ملفات المشروع، وشغّله على لابتوبك، واقرأ الأخطاء اللي تطلع في الطرفية.",
   },
-  "workshop2.step2": { en: "Build with an AI assistant", ar: "ابنِ بمساعدة الذكاء الاصطناعي" },
+  "workshop2.step2": {
+    en: "Build with an AI assistant",
+    ar: "ابنِ بمساعدة الذكاء الاصطناعي",
+  },
   "workshop2.step2Text": {
     en: "Ask for one small piece at a time. Read the code, run it and test it before you ask for the next one.",
     ar: "اطلب جزء صغير كل مرة. اقرأ الكود وشغّله واختبره قبل ما تطلب الجزء اللي بعده.",
@@ -69,7 +78,10 @@ WebForge.addText({
     en: "Let people create an account in the practice app, and make sure each person sees only their own data.",
     ar: "خلّ المستخدم يقدر يسوي حساب في التطبيق التدريبي، وتأكد إن كل شخص يشوف بياناته هو بس.",
   },
-  "workshop2.step4": { en: "Save your work on GitHub", ar: "احفظ شغلك على GitHub" },
+  "workshop2.step4": {
+    en: "Save your work on GitHub",
+    ar: "احفظ شغلك على GitHub",
+  },
   "workshop2.step4Text": {
     en: "Commit as you go. You can then return to a version that worked, and share code with a team.",
     ar: "احفظ نسخة بعد كل تعديل، عشان تقدر ترجع لنسخة كانت شغّالة، وتشارك الكود مع فريقك.",
@@ -79,7 +91,10 @@ WebForge.addText({
     en: "Make it fail again, so you know exactly what triggers it.",
     ar: "كرّر الخطأ عشان تعرف بالضبط وش يسببه.",
   },
-  "workshop2.debug2": { en: "Read the whole error message.", ar: "اقرأ رسالة الخطأ كاملة." },
+  "workshop2.debug2": {
+    en: "Read the whole error message.",
+    ar: "اقرأ رسالة الخطأ كاملة.",
+  },
   "workshop2.debug3": {
     en: "Check what you changed just before it started.",
     ar: "شوف وش غيّرت قبل ما يبدأ الخطأ.",
@@ -106,7 +121,10 @@ WebForge.addText({
     en: "See how a domain or subdomain leads people to an app. You do not need to buy a domain.",
     ar: "شوف كيف يوصل النطاق أو النطاق الفرعي الناس للتطبيق. وما تحتاج تشتري نطاق.",
   },
-  "workshop3.step3": { en: "Help Google find a site", ar: "ساعد Google يلقى الموقع" },
+  "workshop3.step3": {
+    en: "Help Google find a site",
+    ar: "ساعد Google يلقى الموقع",
+  },
   "workshop3.step3Text": {
     en: "Write clear page titles and submit the site in Google Search Console. It can take Google days to list a new site.",
     ar: "اكتب عناوين واضحة للصفحات، وأرسل الموقع عبر Google Search Console. ممكن Google ياخذ أيام لين يضيف موقع جديد.",

@@ -5,7 +5,10 @@ WebForge.addText({
     en: "One person fills in this form for the whole team.",
     ar: "شخص واحد يعبّي النموذج عن الفريق كله.",
   },
-  "register.soonTitle": { en: "Registration is not open yet", ar: "التسجيل ما فتح للحين" },
+  "register.soonTitle": {
+    en: "Registration is not open yet",
+    ar: "التسجيل ما فتح للحين",
+  },
   "register.soonText": {
     en: "The form will appear on this page when it opens.",
     ar: "بيظهر النموذج في هذي الصفحة لما يفتح التسجيل.",
@@ -25,10 +28,16 @@ WebForge.addText({
     en: "Nothing you type is saved or sent, and it does not register you. Please use made-up details.",
     ar: "كل اللي تكتبه ما ينحفظ ولا ينرسل، وما يسجّلك في الفعالية. استخدم بيانات وهمية.",
   },
-  "register.testChoose": { en: "Result to test", ar: "النتيجة اللي تبي تختبرها" },
+  "register.testChoose": {
+    en: "Result to test",
+    ar: "النتيجة اللي تبي تختبرها",
+  },
   "register.testChooseSaved": { en: "Saved", ar: "تم الحفظ" },
   "register.testChooseRejected": { en: "Rejected", ar: "مرفوض" },
-  "register.testChooseUnconfirmed": { en: "No clear answer", ar: "بدون رد واضح" },
+  "register.testChooseUnconfirmed": {
+    en: "No clear answer",
+    ar: "بدون رد واضح",
+  },
 
   "register.you": { en: "Your details", ar: "بياناتك" },
   "register.required": {
@@ -59,8 +68,14 @@ WebForge.addText({
     en: "Leave the rest empty if you are competing alone.",
     ar: "اترك الباقي فاضي إذا تشارك لحالك.",
   },
-  "register.teammate": { en: "Teammate email (optional)", ar: "إيميل العضو (اختياري)" },
-  "register.website": { en: "Leave this box empty", ar: "اترك هذي الخانة فاضية" },
+  "register.teammate": {
+    en: "Teammate email (optional)",
+    ar: "إيميل العضو (اختياري)",
+  },
+  "register.website": {
+    en: "Leave this box empty",
+    ar: "اترك هذي الخانة فاضية",
+  },
   "register.privacy": {
     en: "The organizers use these details only to run the registration, sort out teams and contact you about the event. To correct or remove them, contact the club.",
     ar: "يستخدم المنظمون هذي البيانات بس للتسجيل وترتيب الفرق والتواصل معك بخصوص الفعالية. إذا تبي تعدّلها أو تحذفها، تواصل مع النادي.",
@@ -69,7 +84,10 @@ WebForge.addText({
   "register.submitTest": { en: "Send test", ar: "أرسل التجربة" },
   "register.sending": { en: "Sending...", ar: "جارٍ الإرسال..." },
 
-  "register.error.fullName": { en: "Enter your full name.", ar: "اكتب اسمك الكامل." },
+  "register.error.fullName": {
+    en: "Enter your full name.",
+    ar: "اكتب اسمك الكامل.",
+  },
   "register.error.universityId": {
     en: "Your university ID must be exactly 9 digits.",
     ar: "الرقم الجامعي لازم يكون 9 أرقام بالضبط.",
@@ -83,7 +101,10 @@ WebForge.addText({
     ar: "اكتب 10 أرقام تبدأ بصفر، أو 9 أرقام بدون الصفر.",
   },
   "register.error.major": { en: "Enter your major.", ar: "اكتب تخصصك." },
-  "register.error.teamName": { en: "Enter a team name.", ar: "اكتب اسم الفريق." },
+  "register.error.teamName": {
+    en: "Enter a team name.",
+    ar: "اكتب اسم الفريق.",
+  },
   "register.error.teammate": {
     en: "This email address is not complete. Fix it or clear the box.",
     ar: "هذا الإيميل غير مكتمل. عدّله أو امسح الخانة.",

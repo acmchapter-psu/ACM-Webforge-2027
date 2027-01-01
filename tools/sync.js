@@ -17,4 +17,6 @@ for (const page of listPages(root)) {
     console.log("Updated " + page);
   }
 }
-console.log(changed ? `${changed} page(s) updated.` : "All pages are up to date.");
+console.log(
+  changed ? `${changed} page(s) updated.` : "All pages are up to date.",
+);

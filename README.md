@@ -10,12 +10,12 @@ for choosing a design.
 
 To change anything, install [Node.js](https://nodejs.org) 20 or newer, then run `npm install` once.
 
-| Command | What it does |
-|---|---|
-| `npm run sync` | Copies the menu, footer, facts and English text into the pages |
-| `npm run build:css` | Rebuilds `assets/styles/site.css` |
-| `npm run check` | Looks for missing translations, outdated pages, broken links and leftovers |
-| `npm test` | Runs the automated tests |
+| Command             | What it does                                                               |
+| ------------------- | -------------------------------------------------------------------------- |
+| `npm run sync`      | Copies the menu, footer, facts and English text into the pages             |
+| `npm run build:css` | Rebuilds `assets/styles/site.css`                                          |
+| `npm run check`     | Looks for missing translations, outdated pages, broken links and leftovers |
+| `npm test`          | Runs the automated tests                                                   |
 
 ## Change something
 

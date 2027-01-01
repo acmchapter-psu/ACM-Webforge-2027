@@ -11,9 +11,14 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
    `prepare` can change facts or the backend first. */
 function openPage(prepare = () => {}) {
   const html = fs.readFileSync(path.join(root, "register.html"), "utf8");
-  const dom = new JSDOM(html, { url: "https://example.test/register.html", runScripts: "outside-only" });
+  const dom = new JSDOM(html, {
+    url: "https://example.test/register.html",
+    runScripts: "outside-only",
+  });
   const { window } = dom;
-  const scripts = [...window.document.querySelectorAll("script[src]")].map((s) => s.getAttribute("src"));
+  const scripts = [...window.document.querySelectorAll("script[src]")].map(
+    (s) => s.getAttribute("src"),
+  );
   for (const script of scripts) {
     if (script === "js/register.js") {
       window.WebForge.facts.registration.status = "open";
@@ -86,7 +91,10 @@ test("saved: hides the form and confirms", async () => {
   await wait(10);
   assert.equal(page.byId("registration-form").hidden, true);
   assert.equal(page.byId("success-title").textContent, "You are registered");
-  assert.deepEqual([...fake.received[0].teammates], ["a@example.com", "b@example.com"]);
+  assert.deepEqual(
+    [...fake.received[0].teammates],
+    ["a@example.com", "b@example.com"],
+  );
 });
 
 test("rejected: shows the reason and keeps the answers", async () => {
@@ -98,7 +106,10 @@ test("rejected: shows the reason and keeps the answers", async () => {
   page.send();
   await wait(10);
   assert.equal(page.byId("form-result").hidden, false);
-  assert.equal(page.byId("form-result-detail").textContent, "Already registered.");
+  assert.equal(
+    page.byId("form-result-detail").textContent,
+    "Already registered.",
+  );
   assert.equal(page.byId("fullName").value, "Test Student");
   assert.equal(page.byId("registration-success").hidden, true);
   page.window.WebForge.setLanguage("ar");
@@ -116,14 +127,22 @@ for (const [name, answer] of [
     page.fill();
     page.send();
     await wait(10);
-    assert.match(page.byId("form-result-text").textContent, /could not confirm/);
+    assert.match(
+      page.byId("form-result-text").textContent,
+      /could not confirm/,
+    );
     assert.equal(page.byId("registration-success").hidden, true);
     assert.equal(page.byId("major").value, "Software Engineering");
   });
 }
 
 test("a second click while sending is ignored", async () => {
-  const slow = backend(() => new Promise((resolve) => setTimeout(() => resolve({ status: "saved" }), 30)));
+  const slow = backend(
+    () =>
+      new Promise((resolve) =>
+        setTimeout(() => resolve({ status: "saved" }), 30),
+      ),
+  );
   const page = openPage((WebForge) => (WebForge.backend = slow));
   page.fill();
   page.send();
@@ -158,7 +177,9 @@ test("a mistake is shown beside its field, focused and not sent", async () => {
 
 for (const status of ["soon", "closed"]) {
   test(`registration "${status}" shows its message instead of the form`, () => {
-    const page = openPage((WebForge) => (WebForge.facts.registration.status = status));
+    const page = openPage(
+      (WebForge) => (WebForge.facts.registration.status = status),
+    );
     assert.equal(page.byId(`registration-${status}`).hidden, false);
     assert.equal(page.byId("registration-open").hidden, true);
   });

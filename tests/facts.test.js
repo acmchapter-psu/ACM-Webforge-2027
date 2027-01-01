@@ -10,7 +10,9 @@ WebForge.facts = {
   place: { en: "Online", ar: "عن بُعد" },
   max: 4,
 };
-WebForge.addText({ "test.place": { en: "Place: {place}", ar: "المكان: {place}" } });
+WebForge.addText({
+  "test.place": { en: "Place: {place}", ar: "المكان: {place}" },
+});
 
 test("writes a date out in both languages", () => {
   assert.match(WebForge.fact("date", "en"), /Sunday.*14 March 2027/);
@@ -27,7 +29,8 @@ test("puts facts inside texts", () => {
   assert.equal(WebForge.text("test.place", "ar"), "المكان: عن بُعد");
 });
 
-test("shows numbers as they are", () => assert.equal(WebForge.fact("max", "en"), "4"));
+test("shows numbers as they are", () =>
+  assert.equal(WebForge.fact("max", "en"), "4"));
 
 test("reports a mistyped fact or key", () => {
   assert.throws(() => WebForge.fact("plase", "en"), /Unknown fact/);
@@ -35,5 +38,8 @@ test("reports a mistyped fact or key", () => {
 });
 
 test("refuses the same key twice", () => {
-  assert.throws(() => WebForge.addText({ "test.place": { en: "a", ar: "ب" } }), /used twice/);
+  assert.throws(
+    () => WebForge.addText({ "test.place": { en: "a", ar: "ب" } }),
+    /used twice/,
+  );
 });

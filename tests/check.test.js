@@ -12,8 +12,15 @@ function checkBroken(file, from, to) {
   const copy = fs.mkdtempSync(path.join(os.tmpdir(), "webforge-check-"));
   try {
     for (const name of fs.readdirSync(root)) {
-      if (["assets", "content", "js", "tools", "workshop-content"].includes(name) || name.endsWith(".html")) {
-        fs.cpSync(path.join(root, name), path.join(copy, name), { recursive: true });
+      if (
+        ["assets", "content", "js", "tools", "workshop-content"].includes(
+          name,
+        ) ||
+        name.endsWith(".html")
+      ) {
+        fs.cpSync(path.join(root, name), path.join(copy, name), {
+          recursive: true,
+        });
       }
     }
     const target = path.join(copy, file);
@@ -26,18 +33,74 @@ function checkBroken(file, from, to) {
   }
 }
 
-test("the real site has no problems", () => assert.deepEqual(checkSite(root), []));
+test("the real site has no problems", () =>
+  assert.deepEqual(checkSite(root), []));
 
 for (const [name, file, from, to, expected] of [
-  ["a missing translation", "content/common.js", 'ar: "الورش"', 'ar: ""', /"nav.workshops" has no Arabic/],
-  ["an untranslated text", "content/common.js", 'ar: "الورش"', 'ar: "Workshops"', /"nav.workshops" is not translated/],
-  ["a different menu", "faq.html", ">Rules</a></li>", ">Laws</a></li>", /faq.html: the menu is out of date/],
-  ["old text on a page", "content/home.js", "Build a web app in a day", "Build an app", /home.html: the text is out of date/],
-  ["text outside the translation files", "team.html", "<main", "<p>Hello</p><main", /team.html: "Hello" is not in/],
-  ["a broken link", "home.html", 'href="faq.html" data-i18n="home.readFaq"', 'href="fqa.html" data-i18n="home.readFaq"', /broken link "fqa.html"/],
-  ["a broken section link", "home.html", 'href="#schedule"', 'href="#shedule"', /"#shedule" points to a section/],
-  ["a text file that is not loaded", "rules.html", '<script defer fetchpriority="high" src="content/rules.js"></script>', "", /rules.html: does not load/],
-  ["last year's date", "content/facts.js", "date: null", 'date: "2026-10-25"', /facts.js:\d+: leftover "2026"/],
+  [
+    "a missing translation",
+    "content/common.js",
+    'ar: "الورش"',
+    'ar: ""',
+    /"nav.workshops" has no Arabic/,
+  ],
+  [
+    "an untranslated text",
+    "content/common.js",
+    'ar: "الورش"',
+    'ar: "Workshops"',
+    /"nav.workshops" is not translated/,
+  ],
+  [
+    "a different menu",
+    "faq.html",
+    ">Rules</a></li>",
+    ">Laws</a></li>",
+    /faq.html: the menu is out of date/,
+  ],
+  [
+    "old text on a page",
+    "content/home.js",
+    "Build a web app in a day",
+    "Build an app",
+    /home.html: the text is out of date/,
+  ],
+  [
+    "text outside the translation files",
+    "team.html",
+    "<main",
+    "<p>Hello</p><main",
+    /team.html: "Hello" is not in/,
+  ],
+  [
+    "a broken link",
+    "home.html",
+    'href="faq.html" data-i18n="home.readFaq"',
+    'href="fqa.html" data-i18n="home.readFaq"',
+    /broken link "fqa.html"/,
+  ],
+  [
+    "a broken section link",
+    "home.html",
+    'href="#schedule"',
+    'href="#shedule"',
+    /"#shedule" points to a section/,
+  ],
+  [
+    "a text file that is not loaded",
+    "rules.html",
+    '<script defer fetchpriority="high" src="content/rules.js"></script>',
+    "",
+    /rules.html: does not load/,
+  ],
+  [
+    "last year's date",
+    "content/facts.js",
+    "date: null",
+    'date: "2026-10-25"',
+    /facts.js:\d+: leftover "2026"/,
+  ],
 ]) {
-  test(`reports ${name}`, () => assert.match(checkBroken(file, from, to), expected));
+  test(`reports ${name}`, () =>
+    assert.match(checkBroken(file, from, to), expected));
 }

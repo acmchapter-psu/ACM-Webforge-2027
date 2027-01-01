@@ -7,17 +7,28 @@ const shell = require("./shell.js");
 const ATTRIBUTES = "content|aria-label|href|alt";
 
 function listPages(root) {
-  return fs.readdirSync(root).filter((name) => name.endsWith(".html")).sort();
+  return fs
+    .readdirSync(root)
+    .filter((name) => name.endsWith(".html"))
+    .sort();
 }
 
 /* Loads the language module, the facts and the given text files as a browser would. */
 function loadWebForge(root, contentFiles) {
   const files =
     contentFiles ||
-    fs.readdirSync(path.join(root, "content")).filter((name) => name !== "facts.js");
+    fs
+      .readdirSync(path.join(root, "content"))
+      .filter((name) => name !== "facts.js");
   const context = vm.createContext({});
-  for (const file of ["js/language.js", "content/facts.js", ...files.map((name) => `content/${name}`)]) {
-    vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context, { filename: file });
+  for (const file of [
+    "js/language.js",
+    "content/facts.js",
+    ...files.map((name) => `content/${name}`),
+  ]) {
+    vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context, {
+      filename: file,
+    });
   }
   return context.WebForge;
 }
@@ -27,8 +38,11 @@ const escapeHtml = (text) =>
 const escapeAttribute = (text) => escapeHtml(text).replace(/"/g, "&quot;");
 
 function replaceRegion(html, name, content, page) {
-  const pattern = new RegExp(`(<!-- shared:${name} -->)[\\s\\S]*?(<!-- /shared:${name} -->)`);
-  if (!pattern.test(html)) throw new Error(`${page}: the shared ${name} markers are missing`);
+  const pattern = new RegExp(
+    `(<!-- shared:${name} -->)[\\s\\S]*?(<!-- /shared:${name} -->)`,
+  );
+  if (!pattern.test(html))
+    throw new Error(`${page}: the shared ${name} markers are missing`);
   return html.replace(pattern, (match, start, end) => start + content + end);
 }
 
@@ -47,7 +61,9 @@ function renderPage(html, page, WebForge) {
       const value = escapeAttribute(lookup[kind](key, "en"));
       const existing = new RegExp(`(\\s${attribute}=")[^"]*"`);
       if (!existing.test(result)) {
-        throw new Error(`${page}: add an empty ${attribute}="" beside data-${kind}-${attribute}`);
+        throw new Error(
+          `${page}: add an empty ${attribute}="" beside data-${kind}-${attribute}`,
+        );
       }
       result = result.replace(existing, (match, start) => `${start}${value}"`);
     }

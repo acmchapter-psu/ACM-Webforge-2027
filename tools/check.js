@@ -14,10 +14,14 @@ const placeholders = (text) => (text.match(/\{[\w.]+\}/g) || []).sort().join();
 
 function checkSite(root) {
   const problems = [];
-  const read = (file) => fs.readFileSync(path.join(root, file), "utf8").replace(/\r\n/g, "\n");
-  const list = (folder) => fs.readdirSync(path.join(root, folder)).map((name) => `${folder}/${name}`);
+  const read = (file) =>
+    fs.readFileSync(path.join(root, file), "utf8").replace(/\r\n/g, "\n");
+  const list = (folder) =>
+    fs.readdirSync(path.join(root, folder)).map((name) => `${folder}/${name}`);
   const pages = listPages(root);
-  const scripts = [...list("js"), ...list("content")].filter((file) => file.endsWith(".js"));
+  const scripts = [...list("js"), ...list("content")].filter((file) =>
+    file.endsWith(".js"),
+  );
   const WebForge = loadWebForge(root);
 
   // Translations
@@ -39,7 +43,8 @@ function checkSite(root) {
   }
 
   const documents = {};
-  for (const page of pages) documents[page] = new JSDOM(read(page)).window.document;
+  for (const page of pages)
+    documents[page] = new JSDOM(read(page)).window.document;
 
   for (const page of pages) {
     const html = read(page);
@@ -51,9 +56,15 @@ function checkSite(root) {
       if (expected !== html) {
         const part = (text, name) => text.split(`shared:${name} -->`)[1];
         const names = { head: "head", header: "menu", footer: "footer" };
-        const old = Object.keys(names).filter((name) => part(expected, name) !== part(html, name));
-        const what = old.length ? old.map((name) => names[name]).join(" and ") : "text";
-        problems.push(`${page}: the ${what} is out of date. Run "npm run sync"`);
+        const old = Object.keys(names).filter(
+          (name) => part(expected, name) !== part(html, name),
+        );
+        const what = old.length
+          ? old.map((name) => names[name]).join(" and ")
+          : "text";
+        problems.push(
+          `${page}: the ${what} is out of date. Run "npm run sync"`,
+        );
       }
     } catch (error) {
       problems.push(`${page}: ${error.message.replace(`${page}: `, "")}`);
@@ -63,13 +74,20 @@ function checkSite(root) {
     // A page that does not load the text files it needs would fail in the browser.
     const loaded = [...document.querySelectorAll('script[src^="content/"]')]
       .map((script) => script.getAttribute("src").replace("content/", ""))
-      .filter((file) => file !== "facts.js" && fs.existsSync(path.join(root, "content", file)));
+      .filter(
+        (file) =>
+          file !== "facts.js" &&
+          fs.existsSync(path.join(root, "content", file)),
+      );
     const pageTexts = loadWebForge(root, loaded).texts;
     const wanted = new Set(
-      [...html.matchAll(/data-i18n(?:-[a-z-]+)?="([^"]+)"/g)].map((match) => match[1]),
+      [...html.matchAll(/data-i18n(?:-[a-z-]+)?="([^"]+)"/g)].map(
+        (match) => match[1],
+      ),
     );
     for (const key of wanted) {
-      if (!pageTexts[key]) problems.push(`${page}: does not load the file that contains "${key}"`);
+      if (!pageTexts[key])
+        problems.push(`${page}: does not load the file that contains "${key}"`);
     }
 
     // Text typed straight into the page
@@ -77,9 +95,20 @@ function checkSite(root) {
     while (walker.nextNode()) {
       const parent = walker.currentNode.parentElement;
       const text = walker.currentNode.textContent.trim();
-      if (!/\p{L}/u.test(text) || parent.closest("script, style, [lang]:not(html)")) continue;
-      if (parent.dataset.i18n || parent.dataset.fact || parent.localName === "noscript") continue;
-      problems.push(`${page}: "${text.slice(0, 40)}" is not in the translation files`);
+      if (
+        !/\p{L}/u.test(text) ||
+        parent.closest("script, style, [lang]:not(html)")
+      )
+        continue;
+      if (
+        parent.dataset.i18n ||
+        parent.dataset.fact ||
+        parent.localName === "noscript"
+      )
+        continue;
+      problems.push(
+        `${page}: "${text.slice(0, 40)}" is not in the translation files`,
+      );
     }
 
     // Links and files
@@ -90,8 +119,14 @@ function checkSite(root) {
       const file = decodeURI((target || page).split("?")[0]);
       if (!link || !fs.existsSync(path.join(root, file))) {
         problems.push(`${page}: broken link "${link}"`);
-      } else if (anchor && documents[file] && !documents[file].getElementById(anchor)) {
-        problems.push(`${page}: "${link}" points to a section that does not exist`);
+      } else if (
+        anchor &&
+        documents[file] &&
+        !documents[file].getElementById(anchor)
+      ) {
+        problems.push(
+          `${page}: "${link}" points to a section that does not exist`,
+        );
       }
     }
   }
@@ -102,7 +137,8 @@ function checkSite(root) {
       .split("\n")
       .forEach((line, index) => {
         const match = line.match(LEFTOVERS);
-        if (match) problems.push(`${file}:${index + 1}: leftover "${match[0]}"`);
+        if (match)
+          problems.push(`${file}:${index + 1}: leftover "${match[0]}"`);
       });
   }
 
@@ -114,6 +150,10 @@ module.exports = { checkSite };
 if (require.main === module) {
   const problems = checkSite(path.join(__dirname, ".."));
   problems.forEach((problem) => console.log("- " + problem));
-  console.log(problems.length ? `${problems.length} problem(s) found.` : "No problems found.");
+  console.log(
+    problems.length
+      ? `${problems.length} problem(s) found.`
+      : "No problems found.",
+  );
   process.exitCode = problems.length ? 1 : 0;
 }

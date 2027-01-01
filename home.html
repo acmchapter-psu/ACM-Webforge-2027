@@ -4,15 +4,53 @@
     <!-- shared:head -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script>(function(h){h.classList.add("js");var l;try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("webforge-language")}catch(e){}if(l==="ar"){h.lang="ar";h.dir="rtl";h.classList.add("lang-pending");setTimeout(function(){h.classList.remove("lang-pending")},3000)}else{var f=document.createElement("link");f.rel="preload";f.as="font";f.type="font/woff2";f.crossOrigin="";f.href="assets/fonts/plex-latin-400.woff2";document.head.append(f)}})(document.documentElement)</script>
+    <script>
+      (function (h) {
+        h.classList.add("js");
+        var l;
+        try {
+          l =
+            new URLSearchParams(location.search).get("lang") ||
+            localStorage.getItem("webforge-language");
+        } catch (e) {}
+        if (l === "ar") {
+          h.lang = "ar";
+          h.dir = "rtl";
+          h.classList.add("lang-pending");
+          setTimeout(function () {
+            h.classList.remove("lang-pending");
+          }, 3000);
+        } else {
+          var f = document.createElement("link");
+          f.rel = "preload";
+          f.as = "font";
+          f.type = "font/woff2";
+          f.crossOrigin = "";
+          f.href = "assets/fonts/plex-latin-400.woff2";
+          document.head.append(f);
+        }
+      })(document.documentElement);
+    </script>
     <link rel="stylesheet" href="assets/styles/site.css" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/icon-180.png" />
     <!-- /shared:head -->
     <title data-i18n="site.name">WebForge 2027</title>
-    <meta name="description" content="WebForge is a web development event for PSU students. It starts with three online workshops. Then comes competition day, when you build a new app from scratch, alone or with a team. Yes, you can use AI." data-i18n-content="home.intro" />
-    <meta property="og:title" content="WebForge 2027" data-i18n-content="site.name" />
-    <meta property="og:description" content="WebForge is a web development event for PSU students. It starts with three online workshops. Then comes competition day, when you build a new app from scratch, alone or with a team. Yes, you can use AI." data-i18n-content="home.intro" />
+    <meta
+      name="description"
+      content="WebForge is a web development event for PSU students. It starts with three online workshops. Then comes competition day, when you build a new app from scratch, alone or with a team. Yes, you can use AI."
+      data-i18n-content="home.intro"
+    />
+    <meta
+      property="og:title"
+      content="WebForge 2027"
+      data-i18n-content="site.name"
+    />
+    <meta
+      property="og:description"
+      content="WebForge is a web development event for PSU students. It starts with three online workshops. Then comes competition day, when you build a new app from scratch, alone or with a team. Yes, you can use AI."
+      data-i18n-content="home.intro"
+    />
     <script defer fetchpriority="high" src="js/language.js"></script>
     <script defer fetchpriority="high" src="content/facts.js"></script>
     <script defer fetchpriority="high" src="content/common.js"></script>
@@ -24,31 +62,75 @@
     <a class="skip" href="#main" data-i18n="site.skip">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="home.html" data-i18n="site.name">WebForge 2027</a>
-        <nav id="menu" class="menu" aria-label="Main menu" data-i18n-aria-label="site.menuLabel">
+        <a class="brand" href="home.html" data-i18n="site.name"
+          >WebForge 2027</a
+        >
+        <nav
+          id="menu"
+          class="menu"
+          aria-label="Main menu"
+          data-i18n-aria-label="site.menuLabel"
+        >
           <ul>
-            <li><a href="home.html" aria-current="page" data-i18n="nav.home">Home</a></li>
-            <li><a href="workshops.html" data-i18n="nav.workshops">Workshops</a></li>
-            <li><a href="competition.html" data-i18n="nav.competition">Competition</a></li>
+            <li>
+              <a href="home.html" aria-current="page" data-i18n="nav.home"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a href="workshops.html" data-i18n="nav.workshops">Workshops</a>
+            </li>
+            <li>
+              <a href="competition.html" data-i18n="nav.competition"
+                >Competition</a
+              >
+            </li>
             <li><a href="rules.html" data-i18n="nav.rules">Rules</a></li>
             <li><a href="faq.html" data-i18n="nav.faq">FAQ</a></li>
             <li><a href="team.html" data-i18n="nav.team">Team</a></li>
-            <li class="sm:hidden"><a href="register.html" data-i18n="nav.register">Register</a></li>
+            <li class="sm:hidden">
+              <a href="register.html" data-i18n="nav.register">Register</a>
+            </li>
           </ul>
         </nav>
-        <button id="language-button" class="btn-quiet needs-js" type="button"><span lang="ar" class="when-en">العربية</span><span lang="en" class="when-ar">English</span></button>
-        <button id="menu-button" class="btn-quiet menu-button" type="button" aria-expanded="false" aria-controls="menu" data-i18n="site.menu">Menu</button>
-        <a class="btn header-register" href="register.html" data-i18n="nav.register">Register</a>
+        <button id="language-button" class="btn-quiet needs-js" type="button">
+          <span lang="ar" class="when-en">العربية</span
+          ><span lang="en" class="when-ar">English</span>
+        </button>
+        <button
+          id="menu-button"
+          class="btn-quiet menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu"
+          data-i18n="site.menu"
+        >
+          Menu
+        </button>
+        <a
+          class="btn header-register"
+          href="register.html"
+          data-i18n="nav.register"
+          >Register</a
+        >
       </div>
     </header>
     <!-- /shared:header -->
     <main id="main" class="wrap" tabindex="-1">
       <div class="page-head">
         <h1 data-i18n="home.title">Build a web app in a day</h1>
-        <p class="intro" data-i18n="home.intro">WebForge is a web development event for PSU students. It starts with three online workshops. Then comes competition day, when you build a new app from scratch, alone or with a team. Yes, you can use AI.</p>
+        <p class="intro" data-i18n="home.intro">
+          WebForge is a web development event for PSU students. It starts with
+          three online workshops. Then comes competition day, when you build a
+          new app from scratch, alone or with a team. Yes, you can use AI.
+        </p>
         <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <a class="btn" href="register.html" data-i18n="nav.register">Register</a>
-          <a class="link" href="#schedule" data-i18n="home.seeSchedule">See the schedule</a>
+          <a class="btn" href="register.html" data-i18n="nav.register"
+            >Register</a
+          >
+          <a class="link" href="#schedule" data-i18n="home.seeSchedule"
+            >See the schedule</a
+          >
         </div>
         <dl class="facts mt-8">
           <div>
@@ -74,57 +156,150 @@
         </dl>
       </div>
       <section class="section" id="schedule">
-        <h2 data-i18n="home.workshopsTitle">Before the competition: three online workshops</h2>
-        <p class="text mb-6" data-i18n="workshops.separate">Each workshop has its own topic and a small example to go with it. Follow along on your laptop, or just watch.</p>
+        <h2 data-i18n="home.workshopsTitle">
+          Before the competition: three online workshops
+        </h2>
+        <p class="text mb-6" data-i18n="workshops.separate">
+          Each workshop has its own topic and a small example to go with it.
+          Follow along on your laptop, or just watch.
+        </p>
         <ul class="rows">
           <li>
             <p class="when" data-fact="workshop1.date">To be announced</p>
             <div>
-              <h3><a class="link" href="workshop-1.html" data-i18n="workshop1.title">Workshop 1: Plan and design</a></h3>
-              <p class="text mt-1" data-i18n="workshop1.summary">Learn how to turn a brief into a plan for an app, then design its screens.</p>
+              <h3>
+                <a
+                  class="link"
+                  href="workshop-1.html"
+                  data-i18n="workshop1.title"
+                  >Workshop 1: Plan and design</a
+                >
+              </h3>
+              <p class="text mt-1" data-i18n="workshop1.summary">
+                Learn how to turn a brief into a plan for an app, then design
+                its screens.
+              </p>
             </div>
           </li>
           <li>
             <p class="when" data-fact="workshop2.date">To be announced</p>
             <div>
-              <h3><a class="link" href="workshop-2.html" data-i18n="workshop2.title">Workshop 2: Build and debug</a></h3>
-              <p class="text mt-1" data-i18n="workshop2.summary">We build a small practice app with an AI assistant, including sign-in and a database. Things will break, so you'll also see how to fix them.</p>
+              <h3>
+                <a
+                  class="link"
+                  href="workshop-2.html"
+                  data-i18n="workshop2.title"
+                  >Workshop 2: Build and debug</a
+                >
+              </h3>
+              <p class="text mt-1" data-i18n="workshop2.summary">
+                We build a small practice app with an AI assistant, including
+                sign-in and a database. Things will break, so you'll also see
+                how to fix them.
+              </p>
             </div>
           </li>
           <li>
             <p class="when" data-fact="workshop3.date">To be announced</p>
             <div>
-              <h3><a class="link" href="workshop-3.html" data-i18n="workshop3.title">Workshop 3: Publish and measure</a></h3>
-              <p class="text mt-1" data-i18n="workshop3.summary">Learn how to put an app online at its own web address, then test how fast it loads.</p>
+              <h3>
+                <a
+                  class="link"
+                  href="workshop-3.html"
+                  data-i18n="workshop3.title"
+                  >Workshop 3: Publish and measure</a
+                >
+              </h3>
+              <p class="text mt-1" data-i18n="workshop3.summary">
+                Learn how to put an app online at its own web address, then test
+                how fast it loads.
+              </p>
             </div>
           </li>
         </ul>
       </section>
       <section class="feature">
         <h2 data-i18n="competitionDay.title">Competition day</h2>
-        <p class="mt-3 text-lg font-semibold" data-fact="competition.format">One day, in person</p>
-        <p class="text mt-4 text-lg" data-i18n="home.competitionText">Every team gets the same new brief and has one day to build an app for it. The requirements change partway through, and at the end you present what you built.</p>
-        <p class="mt-6"><a class="link" href="competition.html" data-i18n="home.competitionLink">How competition day works</a></p>
+        <p class="mt-3 text-lg font-semibold" data-fact="competition.format">
+          One day, in person
+        </p>
+        <p class="text mt-4 text-lg" data-i18n="home.competitionText">
+          Every team gets the same new brief and has one day to build an app for
+          it. The requirements change partway through, and at the end you
+          present what you built.
+        </p>
+        <p class="mt-6">
+          <a
+            class="link"
+            href="competition.html"
+            data-i18n="home.competitionLink"
+            >How competition day works</a
+          >
+        </p>
       </section>
       <section class="section">
         <h2 data-i18n="home.newTitle">New to web development?</h2>
-        <p class="text" data-i18n="home.newText">That's fine. The workshops start with planning, before any coding. You can compete alone or with a team. Either way, bring your own laptop to the competition.</p>
-        <p class="mt-4"><a class="link" href="faq.html" data-i18n="home.readFaq">Read the FAQ</a></p>
+        <p class="text" data-i18n="home.newText">
+          That's fine. The workshops start with planning, before any coding. You
+          can compete alone or with a team. Either way, bring your own laptop to
+          the competition.
+        </p>
+        <p class="mt-4">
+          <a class="link" href="faq.html" data-i18n="home.readFaq"
+            >Read the FAQ</a
+          >
+        </p>
       </section>
     </main>
     <!-- shared:footer -->
     <footer class="site-footer">
       <div class="wrap">
-        <p data-i18n="site.organizedBy">Organized by the ACM student chapter at Prince Sultan University</p>
+        <p data-i18n="site.organizedBy">
+          Organized by the ACM student chapter at Prince Sultan University
+        </p>
         <p>
-          <a class="link" href="https://acmchapter-psu.github.io/acm-psu-website/contact.html" data-fact-href="contact.url" data-i18n="site.contact">Contact the club</a>
+          <a
+            class="link"
+            href="https://acmchapter-psu.github.io/acm-psu-website/contact.html"
+            data-fact-href="contact.url"
+            data-i18n="site.contact"
+            >Contact the club</a
+          >
           <span data-i18n="site.orEmail">or email</span>
-          <a class="link" dir="ltr" href="mailto:acmchapter@psu.edu.sa" data-fact-href="contact.mailto" data-fact="contact.email">acmchapter@psu.edu.sa</a>
+          <a
+            class="link"
+            dir="ltr"
+            href="mailto:acmchapter@psu.edu.sa"
+            data-fact-href="contact.mailto"
+            data-fact="contact.email"
+            >acmchapter@psu.edu.sa</a
+          >
         </p>
         <div class="logos">
-          <img src="assets/acm-logo.webp" width="56" height="56" alt="ACM student chapter" data-i18n-alt="logo.acm" loading="lazy" />
-          <img src="assets/ccis-logo.webp" width="174" height="44" alt="College of Computer and Information Sciences" data-i18n-alt="logo.ccis" loading="lazy" />
-          <img src="assets/psu-logo.webp" width="178" height="56" alt="Prince Sultan University" data-i18n-alt="logo.psu" loading="lazy" />
+          <img
+            src="assets/acm-logo.webp"
+            width="56"
+            height="56"
+            alt="ACM student chapter"
+            data-i18n-alt="logo.acm"
+            loading="lazy"
+          />
+          <img
+            src="assets/ccis-logo.webp"
+            width="174"
+            height="44"
+            alt="College of Computer and Information Sciences"
+            data-i18n-alt="logo.ccis"
+            loading="lazy"
+          />
+          <img
+            src="assets/psu-logo.webp"
+            width="178"
+            height="56"
+            alt="Prince Sultan University"
+            data-i18n-alt="logo.psu"
+            loading="lazy"
+          />
         </div>
       </div>
     </footer>

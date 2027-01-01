@@ -11,7 +11,8 @@ const valid = {
   teamName: "Testers",
   teammates: [],
 };
-const check = (changes) => globalThis.WebForge.checkRegistration({ ...valid, ...changes }, 4);
+const check = (changes) =>
+  globalThis.WebForge.checkRegistration({ ...valid, ...changes }, 4);
 
 test("accepts someone competing alone", () => {
   const { registration, errors } = check({ teammates: ["", " ", undefined] });
@@ -21,8 +22,14 @@ test("accepts someone competing alone", () => {
 });
 
 test("accepts a full team and trims the emails", () => {
-  const { registration } = check({ teammates: [" a@example.com ", "b@example.com", "c@example.com"] });
-  assert.deepEqual(registration.teammates, ["a@example.com", "b@example.com", "c@example.com"]);
+  const { registration } = check({
+    teammates: [" a@example.com ", "b@example.com", "c@example.com"],
+  });
+  assert.deepEqual(registration.teammates, [
+    "a@example.com",
+    "b@example.com",
+    "c@example.com",
+  ]);
 });
 
 for (const [field, value] of [
@@ -43,18 +50,32 @@ for (const [field, value] of [
   ["teamName", ""],
 ]) {
   test(`rejects ${field} "${value}" and nothing else`, () => {
-    assert.deepEqual(check({ [field]: value }), { errors: { [field]: `register.error.${field}` } });
+    assert.deepEqual(check({ [field]: value }), {
+      errors: { [field]: `register.error.${field}` },
+    });
   });
 }
 
-for (const phone of ["0500000000", "500000000", "050 000 0000", "050-000-0000", "٠٥٠٠٠٠٠٠٠٠"]) {
+for (const phone of [
+  "0500000000",
+  "500000000",
+  "050 000 0000",
+  "050-000-0000",
+  "٠٥٠٠٠٠٠٠٠٠",
+]) {
   test(`accepts phone "${phone}"`, () => {
-    assert.match(check({ phoneNumber: phone }).registration.phoneNumber, /^0?500000000$/);
+    assert.match(
+      check({ phoneNumber: phone }).registration.phoneNumber,
+      /^0?500000000$/,
+    );
   });
 }
 
 test("accepts a university ID typed in Arabic digits", () => {
-  assert.equal(check({ universityId: "٢٠٢٠١٢٣٤٥" }).registration.universityId, "202012345");
+  assert.equal(
+    check({ universityId: "٢٠٢٠١٢٣٤٥" }).registration.universityId,
+    "202012345",
+  );
 });
 
 test("accepts capital letters in the university email", () => {
@@ -67,13 +88,22 @@ test("points at the teammate email that is wrong", () => {
 });
 
 test("sends a repeated teammate email once", () => {
-  const { registration } = check({ teammates: ["a@example.com", "a@example.com"] });
+  const { registration } = check({
+    teammates: ["a@example.com", "a@example.com"],
+  });
   assert.deepEqual(registration.teammates, ["a@example.com"]);
 });
 
 test("rejects more teammates than a team can have", () => {
-  const teammates = ["a@example.com", "b@example.com", "c@example.com", "d@example.com"];
-  assert.deepEqual(check({ teammates }).errors, { teammate4: "register.error.teamSize" });
+  const teammates = [
+    "a@example.com",
+    "b@example.com",
+    "c@example.com",
+    "d@example.com",
+  ];
+  assert.deepEqual(check({ teammates }).errors, {
+    teammate4: "register.error.teamSize",
+  });
 });
 
 test("passes the hidden spam field on", () => {

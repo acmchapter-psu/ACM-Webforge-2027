@@ -31,7 +31,10 @@ WebForge.addText({
   "label.instructor": { en: "Instructor", ar: "المدرّب" },
   "label.teams": { en: "Teams", ar: "الفرق" },
 
-  "workshop1.title": { en: "Workshop 1: Plan and design", ar: "الورشة الأولى: التخطيط والتصميم" },
+  "workshop1.title": {
+    en: "Workshop 1: Plan and design",
+    ar: "الورشة الأولى: التخطيط والتصميم",
+  },
   "workshop2.title": {
     en: "Workshop 2: Build and debug",
     ar: "الورشة الثانية: البناء وتصحيح الأخطاء",

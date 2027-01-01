@@ -19,7 +19,9 @@
     menu.classList.toggle("open", open);
     menuButton.setAttribute("aria-expanded", String(open));
   };
-  menuButton.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+  menuButton.addEventListener("click", () =>
+    setMenu(!menu.classList.contains("open")),
+  );
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && menu.classList.contains("open")) {
       setMenu(false);

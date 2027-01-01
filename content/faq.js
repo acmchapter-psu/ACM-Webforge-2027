@@ -21,10 +21,22 @@ WebForge.addText({
     en: "PSU students who have registered. You need a PSU email address to sign up.",
     ar: "طلاب وطالبات جامعة الأمير سلطان المسجّلين في الفعالية. وتحتاج إيميل الجامعة عشان تسجّل.",
   },
-  "faq.whenQ": { en: "When and where is the competition?", ar: "متى المسابقة ووين؟" },
-  "faq.whenDate": { en: "Date: {competition.date}", ar: "التاريخ: {competition.date}" },
-  "faq.whenPlace": { en: "Place: {competition.venue}", ar: "المكان: {competition.venue}" },
-  "faq.laptopQ": { en: "Do I need my own laptop?", ar: "أحتاج لابتوب خاص فيني؟" },
+  "faq.whenQ": {
+    en: "When and where is the competition?",
+    ar: "متى المسابقة ووين؟",
+  },
+  "faq.whenDate": {
+    en: "Date: {competition.date}",
+    ar: "التاريخ: {competition.date}",
+  },
+  "faq.whenPlace": {
+    en: "Place: {competition.venue}",
+    ar: "المكان: {competition.venue}",
+  },
+  "faq.laptopQ": {
+    en: "Do I need my own laptop?",
+    ar: "أحتاج لابتوب خاص فيني؟",
+  },
   "faq.laptopA": {
     en: "Yes, for competition day. For the workshops, you need one only if you want to follow along.",
     ar: "نعم، ليوم المسابقة. أما الورش فتحتاجه بس إذا تبي تطبّق معنا.",
@@ -38,19 +50,28 @@ WebForge.addText({
     en: "Yes. Leave the teammate emails empty when you register.",
     ar: "نعم. اترك خانات إيميلات الأعضاء فاضية وقت التسجيل.",
   },
-  "faq.changeQ": { en: "Can I change my team later?", ar: "أقدر أغيّر فريقي بعدين؟" },
+  "faq.changeQ": {
+    en: "Can I change my team later?",
+    ar: "أقدر أغيّر فريقي بعدين؟",
+  },
   "faq.changeA": {
     en: "Ask the club before competition day. The change counts once an organizer has confirmed it.",
     ar: "تواصل مع النادي قبل يوم المسابقة. والتغيير يُعتمد بعد ما يأكده أحد المنظمين.",
   },
 
   "faq.aiTitle": { en: "AI", ar: "الذكاء الاصطناعي" },
-  "faq.aiAllQ": { en: "Can AI build the whole app?", ar: "ممكن الذكاء الاصطناعي يبني التطبيق كله؟" },
+  "faq.aiAllQ": {
+    en: "Can AI build the whole app?",
+    ar: "ممكن الذكاء الاصطناعي يبني التطبيق كله؟",
+  },
   "faq.aiAllA": {
     en: "Yes. You are still responsible for it, so you have to be able to test it, fix it and explain it.",
     ar: "نعم. بس أنت المسؤول عنه، فلازم تقدر تختبره وتصلحه وتشرحه.",
   },
-  "faq.aiPlanQ": { en: "Which AI plans can I use?", ar: "أي خطط الذكاء الاصطناعي مسموحة؟" },
+  "faq.aiPlanQ": {
+    en: "Which AI plans can I use?",
+    ar: "أي خطط الذكاء الاصطناعي مسموحة؟",
+  },
   "faq.aiPlanA": {
     en: "Free and standard paid plans from any company. ChatGPT Plus is allowed, for example, and ChatGPT Pro is not.",
     ar: "الخطط المجانية والمدفوعة العادية من أي شركة. مثلًا ChatGPT Plus مسموح، وChatGPT Pro ممنوع.",

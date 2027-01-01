@@ -44,13 +44,22 @@ WebForge.addText({
     en: "A public link to the working app. You do not need to buy a domain.",
     ar: "رابط عام للتطبيق وهو شغّال. وما تحتاج تشتري نطاق.",
   },
-  "competition.submit2": { en: "Its GitHub repository", ar: "مستودع التطبيق في GitHub" },
-  "competition.submit3": { en: "Your Excalidraw plan", ar: "مخططك في Excalidraw" },
+  "competition.submit2": {
+    en: "Its GitHub repository",
+    ar: "مستودع التطبيق في GitHub",
+  },
+  "competition.submit3": {
+    en: "Your Excalidraw plan",
+    ar: "مخططك في Excalidraw",
+  },
   "competition.submit4": {
     en: "Proof that the site is set up in Google Search Console. It does not have to appear in search yet.",
     ar: "ما يثبت إعداد الموقع في Google Search Console. مو لازم يكون ظاهر في البحث للحين.",
   },
-  "competition.submit5": { en: "Your PageSpeed Insights result", ar: "نتيجة PageSpeed Insights" },
+  "competition.submit5": {
+    en: "Your PageSpeed Insights result",
+    ar: "نتيجة PageSpeed Insights",
+  },
   "competition.submitNote": {
     en: "The app needs working sign-in with Firebase, data that stays saved, the features in the brief and the change made during the day. Keep it online while the judges are testing it.",
     ar: "لازم يكون في التطبيق تسجيل دخول شغّال عن طريق Firebase، وبيانات تبقى محفوظة، والمزايا المطلوبة، والتغيير اللي طُلب أثناء اليوم. وخلّه متاح طول وقت التحكيم.",

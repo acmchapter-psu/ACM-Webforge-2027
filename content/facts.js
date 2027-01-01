@@ -45,7 +45,10 @@
     },
 
     // The AI assistant in the tool lists. Placeholder until the instructor decides.
-    assistant: { name: "Claude", url: "https://claude.com/product/claude-code" },
+    assistant: {
+      name: "Claude",
+      url: "https://claude.com/product/claude-code",
+    },
 
     tools: {
       excalidraw: { name: "Excalidraw", url: "https://excalidraw.com" },
@@ -57,8 +60,14 @@
       firebase: { name: "Firebase", url: "https://firebase.google.com" },
       vercel: { name: "Vercel", url: "https://vercel.com" },
       cloudflare: { name: "Cloudflare", url: "https://www.cloudflare.com" },
-      searchConsole: { name: "Google Search Console", url: "https://search.google.com/search-console" },
-      pagespeed: { name: "PageSpeed Insights", url: "https://pagespeed.web.dev" },
+      searchConsole: {
+        name: "Google Search Console",
+        url: "https://search.google.com/search-console",
+      },
+      pagespeed: {
+        name: "PageSpeed Insights",
+        url: "https://pagespeed.web.dev",
+      },
     },
   };
 })(globalThis);

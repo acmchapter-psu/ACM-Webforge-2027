@@ -31,7 +31,8 @@ const MENU = [
 
 function current(page, target) {
   if (page === target) return ' aria-current="page"';
-  if (page.startsWith("workshop-") && target === "workshops.html") return ' aria-current="true"';
+  if (page.startsWith("workshop-") && target === "workshops.html")
+    return ' aria-current="true"';
   return "";
 }
 

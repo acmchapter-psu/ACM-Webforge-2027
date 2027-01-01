@@ -37,16 +37,28 @@
   function move() {
     waiting = false;
     const scale = map.offsetWidth / 1440;
-    const middle = (innerHeight * 0.55 - map.getBoundingClientRect().top) / scale;
+    const middle =
+      (innerHeight * 0.55 - map.getBoundingClientRect().top) / scale;
     const eased = still.matches ? 0 : Math.min(1, scrollY / (500 * scale));
     const y = START * (1 - eased) + middle * eased;
-    const index = Math.max(0, Math.min(smooth.length - 1, Math.round((y - START) / STEP)));
+    const index = Math.max(
+      0,
+      Math.min(smooth.length - 1, Math.round((y - START) / STEP)),
+    );
     const point = route.getPointAtLength(smooth[index]);
     you.style.insetInlineStart = `${point.x / 10}rem`;
     you.style.top = `${point.y / 10}rem`;
     you.classList.toggle("flip", point.x > 1130);
-    you.classList.toggle("hidden", covered.some(([left, right, top, bottom]) =>
-      point.x > left && point.x < right && point.y > top && point.y < bottom));
+    you.classList.toggle(
+      "hidden",
+      covered.some(
+        ([left, right, top, bottom]) =>
+          point.x > left &&
+          point.x < right &&
+          point.y > top &&
+          point.y < bottom,
+      ),
+    );
   }
   const request = () => {
     if (!waiting) {

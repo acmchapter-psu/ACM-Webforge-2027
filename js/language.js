@@ -70,12 +70,17 @@
         if (element.textContent !== value) element.textContent = value;
       });
       for (const attribute of ATTRIBUTES) {
-        container.querySelectorAll(`[data-${name}-${attribute}]`).forEach((element) => {
-          element.setAttribute(
-            attribute,
-            lookup(element.getAttribute(`data-${name}-${attribute}`), language),
-          );
-        });
+        container
+          .querySelectorAll(`[data-${name}-${attribute}]`)
+          .forEach((element) => {
+            element.setAttribute(
+              attribute,
+              lookup(
+                element.getAttribute(`data-${name}-${attribute}`),
+                language,
+              ),
+            );
+          });
       }
     };
     fill("i18n", WebForge.text);

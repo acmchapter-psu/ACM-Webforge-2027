@@ -64,7 +64,9 @@
   }
 
   function showRejection() {
-    resultDetail.textContent = rejection ? rejection[WebForge.language] || "" : "";
+    resultDetail.textContent = rejection
+      ? rejection[WebForge.language] || ""
+      : "";
   }
 
   function showResult(key, message) {
@@ -109,8 +111,14 @@
       form.hidden = true;
       byId("test-notice").hidden = true;
       const success = byId("registration-success");
-      setText(byId("success-title"), backend.isFake ? "register.testSaved" : "register.saved");
-      setText(byId("success-text"), backend.isFake ? "register.testSavedText" : "register.savedText");
+      setText(
+        byId("success-title"),
+        backend.isFake ? "register.testSaved" : "register.saved",
+      );
+      setText(
+        byId("success-text"),
+        backend.isFake ? "register.testSavedText" : "register.savedText",
+      );
       success.hidden = false;
       success.focus();
     } else if (answer && answer.status === "rejected") {
