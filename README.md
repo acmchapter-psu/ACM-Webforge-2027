@@ -1,14 +1,94 @@
-# WebForge 2027
+# ACM WebForge 2027
 
-Website for WebForge 2027, a web development event run by the ACM student chapter at Prince Sultan
-University. Plain HTML and Tailwind CSS 3, in English and Arabic.
+Official website for **ACM WebForge 2027 (WebForge 2027)**.
 
-## Run it
+WebForge 2027 is a web development event for Prince Sultan University (PSU) students, run by the ACM student chapter at PSU. Participants prepare in three online workshops, then build a new web app from scratch in a one-day, in-person competition.
 
-Open `index.html` in a browser. The site itself starts at `home.html`; `index.html` is a temporary page
-for choosing a design.
+**Website:** https://acmchapter-psu.github.io/ACM-Webforge-2027/
 
-To change anything, install [Node.js](https://nodejs.org) 20 or newer, then run `npm install` once.
+## About WebForge 2027
+
+Participants learn how to:
+
+- Turn a brief into a plan for an app
+- Design its screens
+- Build web applications with AI assistance
+- Add sign-in and saved data
+- Find and fix bugs
+- Use version control
+- Publish an app at its own web address
+- Help search engines find a site
+- Measure and improve how fast it loads
+- Adapt to changing requirements
+- Present and explain their work
+
+No experience is needed, and students can compete alone or in a team of up to 4.
+
+AI is intentionally part of the event. It can write part or all of an app, but participants are responsible for testing, fixing and explaining the result. The [rules](rules.html) say which AI plans are allowed.
+
+## Event Journey
+
+PLAN → DESIGN → BUILD → DEBUG → PUBLISH → MEASURE → PRESENT
+
+| Stage           | Focus                                                                          |
+| --------------- | ------------------------------------------------------------------------------ |
+| Workshop 1      | Plan and design                                                                |
+| Workshop 2      | Build and debug                                                                |
+| Workshop 3      | Publish and measure                                                            |
+| Competition day | Build an app for a new brief, handle a changed requirement and present the app |
+
+Dates, times and the competition venue will be announced on the website.
+
+## Website
+
+The website is in English and Arabic, and includes:
+
+- Home
+- Workshops, with a page for each one
+- Competition
+- Rules
+- FAQ
+- Team
+- Registration (not open yet)
+
+## Technology and Tools
+
+The event introduces participants to:
+
+- Excalidraw
+- Google Stitch
+- Visual Studio Code
+- Node.js
+- Claude Code
+- Git and GitHub
+- Firebase
+- Vercel
+- Cloudflare
+- Google Search Console
+- Google PageSpeed Insights
+
+The website itself is plain HTML, JavaScript and Tailwind CSS 3, hosted on GitHub Pages.
+
+## Repository Structure
+
+```text
+ACM-Webforge-2027/
+├── .github/workflows/   Publishes the website
+├── assets/              Logos, fonts and styles
+├── content/             Event facts and all text, in both languages
+├── demos/               Draft designs, not published
+├── js/                  Language switch, menu, FAQ search and registration
+├── tests/               Automated tests
+├── tools/               The sync and check commands
+├── workshop-content/    Slides and checklists, added before each workshop
+├── home.html            Home page
+├── index.html           Temporary page for choosing a design
+└── ...                  The other pages
+```
+
+## Working on the Website
+
+To look at the site, open `home.html` in a browser. To change it, install [Node.js](https://nodejs.org) 20 or newer, then run `npm install` once.
 
 | Command             | What it does                                                               |
 | ------------------- | -------------------------------------------------------------------------- |
@@ -17,18 +97,21 @@ To change anything, install [Node.js](https://nodejs.org) 20 or newer, then run 
 | `npm run check`     | Looks for missing translations, outdated pages, broken links and leftovers |
 | `npm test`          | Runs the automated tests                                                   |
 
-## Change something
-
-- **A date, time, place or tool:** `content/facts.js`, then `npm run sync`. `null` shows as "To be announced".
-- **Text:** the matching file in `content/`, in both languages, then `npm run sync`. Text typed into an
-  HTML file is overwritten.
-- **The menu or footer:** `tools/shell.js`, then `npm run sync`.
-- **Colours, fonts and spacing:** `assets/styles/input.css`, then `npm run build:css`.
-- **Workshop files:** put them in `workshop-content/workshop-1`, `workshop-2` or `workshop-3`, then replace the
-  two placeholder lines under "Workshop files" on that workshop's page with links.
-- **Registration:** `js/registration-backend.js` is fake and saves nothing. Its first comment explains what
-  a real one has to do. Open or close registration in `content/facts.js`.
+- **A date, time, place or tool:** edit `content/facts.js`, then run `npm run sync`. `null` shows as "To be announced".
+- **Text:** edit the matching file in `content/`, in both languages, then run `npm run sync`. Text typed into an HTML file is overwritten.
+- **The menu or footer:** edit `tools/shell.js`, then run `npm run sync`.
+- **Colours, fonts and spacing:** edit `assets/styles/input.css`, then run `npm run build:css`.
+- **Workshop files:** put them in `workshop-content/workshop-1`, `workshop-2` or `workshop-3`. Then replace the two placeholder lines under "Workshop files" on that workshop's page with links.
+- **Registration:** `js/registration-backend.js` is a test version that saves nothing. Its first comment explains what a real one has to do. Connect a real one before opening registration in `content/facts.js`.
 
 Run `npm run check` and `npm test` before you commit.
+
+## Publishing
+
+On GitHub, go to **Actions → Publish website → Run workflow** and keep `main` selected. The workflow runs the checks and tests, uses `home.html` as the front page, and publishes the site. Changes do not go live until someone runs it.
+
+## Contact
+
+Questions about the event: [contact the club](https://acmchapter-psu.github.io/acm-psu-website/contact.html) or email acmchapter@psu.edu.sa.
 
 Fonts: IBM Plex Sans Arabic, under the licence in `assets/fonts/LICENSE.txt`.
