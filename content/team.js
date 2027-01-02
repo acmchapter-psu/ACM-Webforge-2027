@@ -4,7 +4,6 @@ WebForge.addText({
     ar: "ينظّم ويب فورج طلاب وطالبات نادي ACM في كلية علوم الحاسب والمعلومات بجامعة الأمير سلطان.",
   },
   "team.organizers": { en: "Organizers", ar: "المنظمون" },
-  "team.instructors": { en: "Workshop instructors", ar: "مدرّبو الورش" },
   "team.acmTitle": { en: "About ACM", ar: "عن ACM" },
   "team.acmText": {
     en: "The Association for Computing Machinery is an international society for people who study and work in computing. Our chapter runs workshops, competitions and projects at PSU during the year.",

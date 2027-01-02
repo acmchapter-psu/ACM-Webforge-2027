@@ -30,7 +30,6 @@ WebForge.addText({
   "label.time": { en: "Time", ar: "الوقت" },
   "label.place": { en: "Place", ar: "المكان" },
   "label.format": { en: "Format", ar: "طريقة الحضور" },
-  "label.instructor": { en: "Instructor", ar: "المدرّب" },
   "label.teams": { en: "Teams", ar: "الفرق" },
 
   "workshop1.title": {

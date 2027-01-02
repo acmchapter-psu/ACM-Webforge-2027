@@ -13,9 +13,9 @@
   const online = { en: "Online", ar: "عن بُعد" };
 
   WebForge.facts = {
-    workshop1: { date: null, time: null, place: online, instructor: null },
-    workshop2: { date: null, time: null, place: online, instructor: null },
-    workshop3: { date: null, time: null, place: online, instructor: null },
+    workshop1: { date: null, time: null, place: online },
+    workshop2: { date: null, time: null, place: online },
+    workshop3: { date: null, time: null, place: online },
 
     workshops: { en: "Three, online", ar: "ثلاث ورش عن بُعد" },
 
