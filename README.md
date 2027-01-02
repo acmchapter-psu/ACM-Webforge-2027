@@ -49,7 +49,7 @@ The website is in English and Arabic, and includes:
 - Rules
 - FAQ
 - Team
-- Registration (not open yet)
+- Registration
 
 ## Technology and Tools
 
