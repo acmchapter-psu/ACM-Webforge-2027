@@ -31,8 +31,6 @@
       size: { en: "1 to 4 people", ar: "من شخص إلى 4 أشخاص" },
     },
 
-    organizers: null,
-
     registration: {
       // "soon", "open" or "closed"
       status: "open",

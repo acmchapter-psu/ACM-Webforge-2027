@@ -48,7 +48,6 @@ The website is in English and Arabic, and includes:
 - Competition
 - Rules
 - FAQ
-- Team
 - Registration
 
 ## Technology and Tools

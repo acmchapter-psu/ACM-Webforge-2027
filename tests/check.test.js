@@ -67,10 +67,10 @@ for (const [name, file, from, to, expected] of [
   ],
   [
     "text outside the translation files",
-    "team.html",
+    "rules.html",
     "<main",
     "<p>Hello</p><main",
-    /team.html: "Hello" is not in/,
+    /rules.html: "Hello" is not in/,
   ],
   [
     "a broken link",

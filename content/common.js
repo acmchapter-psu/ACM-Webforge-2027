@@ -23,7 +23,6 @@ WebForge.addText({
   "nav.competition": { en: "Competition", ar: "المسابقة" },
   "nav.rules": { en: "Rules", ar: "القوانين" },
   "nav.faq": { en: "FAQ", ar: "الأسئلة الشائعة" },
-  "nav.team": { en: "Team", ar: "الفريق" },
   "nav.register": { en: "Register", ar: "سجّل" },
 
   "label.date": { en: "Date", ar: "التاريخ" },

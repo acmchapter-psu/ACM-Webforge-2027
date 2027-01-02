@@ -26,7 +26,6 @@ const MENU = [
   ["competition.html", "nav.competition"],
   ["rules.html", "nav.rules"],
   ["faq.html", "nav.faq"],
-  ["team.html", "nav.team"],
 ];
 
 function current(page, target) {
