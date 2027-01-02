@@ -9,8 +9,8 @@
  *       { status: "unconfirmed" }  no clear answer after 30 seconds
  *   }
  *
- * The page cannot read a normal reply from Apps Script, so the form is posted into a hidden
- * frame and the script answers with a message.
+ * It is sent without cookies. With them, Google shows an error page instead of running the script
+ * for some people who are signed in to two Google accounts.
  */
 (function (root) {
   const WebForge = (root.WebForge = root.WebForge || {});
@@ -21,9 +21,6 @@
   const EVENT = "webforge262";
   const SOURCE = "acm-event-registration";
   const WAIT = 30000;
-  // Google shows the reply in a sandbox, whose origin can appear as "null".
-  const GOOGLE =
-    /^(null|https:\/\/([a-z0-9-]+\.)*(googleusercontent|google)\.com)$/i;
 
   // The script answers in English. The first match is shown in the reader's language.
   const REASONS = [
@@ -77,53 +74,38 @@
   WebForge.backend = {
     isFake: false,
 
-    submit(registration) {
+    async submit(registration) {
       const { teammates, ...fields } = registration;
       const requestId = newId();
-      const values = {
+      const body = new URLSearchParams({
         ...fields,
         teamMembers: teammates.join(", "),
         event: EVENT,
         requestId,
-      };
-
-      const frame = document.createElement("iframe");
-      frame.name = `registration-${requestId}`;
-      frame.hidden = true;
-      const form = document.createElement("form");
-      form.action = URL;
-      form.method = "POST";
-      form.target = frame.name;
-      form.hidden = true;
-      for (const [name, value] of Object.entries(values)) {
-        const input = document.createElement("input");
-        input.type = "hidden";
-        input.name = name;
-        input.value = value;
-        form.append(input);
-      }
-
-      return new Promise((resolve) => {
-        function finish(answer) {
-          root.removeEventListener("message", receive);
-          clearTimeout(timer);
-          form.remove();
-          frame.remove();
-          resolve(answer);
-        }
-        function receive({ origin, data }) {
-          if (!GOOGLE.test(origin) || !data || data.source !== SOURCE) return;
-          if (data.event !== EVENT || data.requestId !== requestId) return;
-          finish(readAnswer(String(data.message)));
-        }
-        const timer = setTimeout(
-          () => finish({ status: "unconfirmed" }),
-          WAIT,
-        );
-        root.addEventListener("message", receive);
-        document.body.append(frame, form);
-        form.submit();
+        replyAs: "json",
       });
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), WAIT);
+      try {
+        const reply = await fetch(URL, {
+          method: "POST",
+          body,
+          credentials: "omit",
+          signal: stop.signal,
+        });
+        const data = await reply.json();
+        if (
+          data.source === SOURCE &&
+          data.event === EVENT &&
+          data.requestId === requestId
+        )
+          return readAnswer(String(data.message));
+      } catch {
+        // No readable answer. The registration may or may not be saved.
+      } finally {
+        clearTimeout(timer);
+      }
+      return { status: "unconfirmed" };
     },
   };
 })(globalThis);

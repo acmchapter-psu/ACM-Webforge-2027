@@ -10,7 +10,7 @@
  */
 var REGISTRATION_SPREADSHEET_ID =
   "1wXP3WvqcjnDEOe_sDSGXR-Z6HKvjnufarA4r-CovVEU";
-var REGISTRATION_VERSION = "2027-01-01.1";
+var REGISTRATION_VERSION = "2027-01-02.1";
 var REGISTRATION_SOURCE = "acm-event-registration";
 
 /**
@@ -39,7 +39,10 @@ var REGISTRATION_PROTECTED_TABS = [
 ];
 
 /** Form keys that carry request metadata, never sheet data. */
-var REGISTRATION_RESERVED_FIELDS = ["event", "requestId", "website", "type"];
+var REGISTRATION_RESERVED_FIELDS = ["event", "requestId", "website", "type", "replyAs"];
+
+/** Set by doPost for forms that send replyAs=json. Each request starts fresh. */
+var REGISTRATION_JSON_REPLY = false;
 
 /**
  * Optional stricter rules for specific events. Events not listed here use the
@@ -238,6 +241,7 @@ var REGISTRATION_PHONE_PATTERN = /^0?\d{9}$/;
  */
 function doPost(e) {
   var form = (e && e.parameter) || {};
+  REGISTRATION_JSON_REPLY = form.replyAs === "json";
   var event = String(form.event || "").trim();
   var requestId = String(form.requestId || "");
   var reply = function (message) {
@@ -887,15 +891,21 @@ function registrationRateKey_(scope, identity) {
  * The reply both front-ends listen for. `source` must match the tag that the
  * requesting form filters on, and `event` must echo the event key the form
  * sent, or that form ignores this message and times out.
+ *
+ * A form that sends replyAs=json gets plain JSON, which its page can read
+ * directly. Other forms post into a hidden frame and get a message.
  */
 function registrationReply(event, message, requestId) {
-  var payload = JSON.stringify({
+  var answer = {
     source: REGISTRATION_SOURCE,
     event: String(event),
     requestId: String(requestId || ""),
     message: String(message),
     version: REGISTRATION_VERSION,
-  }).replace(/</g, "\\u003c");
+  };
+  if (REGISTRATION_JSON_REPLY) return json_(answer);
+
+  var payload = JSON.stringify(answer).replace(/</g, "\\u003c");
   var relay =
     "var m=" +
     payload +

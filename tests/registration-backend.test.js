@@ -5,7 +5,6 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const { JSDOM } = require("jsdom");
 
 const root = path.join(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
@@ -88,6 +87,10 @@ function loadScript(sheets) {
         crypto.createHash("sha256").update(text).digest(),
       base64EncodeWebSafe: (bytes) => bytes.toString("base64url"),
     },
+    ContentService: {
+      MimeType: { JSON: "json" },
+      createTextOutput: (text) => ({ setMimeType: () => text }),
+    },
     HtmlService: {
       XFrameOptionsMode: { ALLOWALL: 1 },
       createHtmlOutput: (html) => ({ setXFrameOptionsMode: () => html }),
@@ -97,7 +100,7 @@ function loadScript(sheets) {
   return context;
 }
 
-/* The reply page sends its message to the page that holds the frame. */
+/* Other forms of the club use a hidden frame: the reply page sends its message to the page around it. */
 function replyOf(html) {
   let sent;
   const parent = { postMessage: (data) => (sent = data) };
@@ -108,27 +111,33 @@ function replyOf(html) {
   return { ...sent };
 }
 
-function setUp({ origin = "https://script.google.com", change, wait = 5000 } = {}) {
+/* respond can change the script's reply, or replace it to act out a network problem. */
+function setUp({ respond = (text) => new Response(text), wait = 5000 } = {}) {
   const sheets = [];
+  const requests = [];
   const script = loadScript(sheets);
   script.setupWebforge262();
-  const { window } = new JSDOM("<body></body>", {
-    url: "https://example.test/",
-    runScripts: "outside-only",
+  const context = vm.createContext({
+    AbortController,
+    URLSearchParams,
+    clearTimeout,
+    crypto: crypto.webcrypto,
+    setTimeout,
+    fetch: async (url, options) => {
+      requests.push({ url, ...options });
+      const parameter = Object.fromEntries(options.body);
+      return respond(script.doPost({ parameter }), options);
+    },
   });
-  window.HTMLFormElement.prototype.submit = function () {
-    const parameter = Object.fromEntries(new window.FormData(this));
-    let data = replyOf(script.doPost({ parameter }));
-    if (change) data = change(data);
-    window.setTimeout(() =>
-      window.dispatchEvent(new window.MessageEvent("message", { origin, data })),
-    );
-  };
-  window.eval(
+  vm.runInContext(
     read("js/registration-backend.js").replace("WAIT = 30000", `WAIT = ${wait}`),
+    context,
   );
-  return { window, sheets, submit: window.WebForge.backend.submit };
+  return { sheets, requests, submit: context.WebForge.backend.submit };
 }
+
+const changed = (changes) => (text) =>
+  Response.json({ ...JSON.parse(text), ...changes });
 
 const person = (changes) => ({
   fullName: "Test Student",
@@ -143,7 +152,7 @@ const person = (changes) => ({
 });
 
 test("a registration is saved with every value in the right column", async () => {
-  const { submit, sheets, window } = setUp();
+  const { submit, sheets } = setUp();
   assert.equal((await submit(person())).status, "saved");
   assert.equal(sheets[0].getName(), "Webforge_262");
   assert.deepEqual([...sheets[0].rows[0]], COLUMNS);
@@ -159,7 +168,26 @@ test("a registration is saved with every value in the right column", async () =>
       "a@example.com, b@example.com",
     ],
   );
-  assert.equal(window.document.querySelectorAll("iframe, form").length, 0);
+});
+
+test("no Google cookies are sent, so two Google accounts cannot break it", async () => {
+  const { submit, requests } = setUp();
+  await submit(person());
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].credentials, "omit");
+});
+
+test("forms that use a hidden frame still get their message", () => {
+  const sheets = [];
+  const script = loadScript(sheets);
+  script.setupWebforge262();
+  const { teammates, ...fields } = person();
+  const parameter = { ...fields, event: "webforge262", requestId: "a".repeat(32) };
+  script.doPost({ parameter: { ...parameter, replyAs: "json", website: "spam" } });
+  const answer = replyOf(script.doPost({ parameter }));
+  assert.equal(answer.message, "OK");
+  assert.equal(answer.requestId, parameter.requestId);
+  assert.equal(sheets[0].rows.length, 2);
 });
 
 test("the same person cannot register twice", async () => {
@@ -185,13 +213,17 @@ for (const [name, changes] of [
   });
 }
 
-for (const [name, options] of [
-  ["from another site", { origin: "https://evil.test" }],
-  ["to another request", { change: (d) => ({ ...d, requestId: "0" }) }],
-  ["that is unclear", { change: (d) => ({ ...d, message: "Error: registration could not be confirmed." }) }],
+for (const [name, respond] of [
+  ["to another request", changed({ requestId: "0" })],
+  ["from something else", changed({ source: "other" })],
+  ["that is unclear", changed({ message: "Error: registration could not be confirmed." })],
+  ["that is an error page", () => new Response("<h1>Sorry</h1>", { status: 404 })],
+  ["that is lost", () => Promise.reject(new TypeError("Failed to fetch"))],
+  ["that never comes", (_, { signal }) =>
+    new Promise((_, reject) => signal.addEventListener("abort", () => reject(signal.reason)))],
 ]) {
   test(`a reply ${name} is never shown as saved`, async () => {
-    const { submit } = setUp({ ...options, wait: 60 });
+    const { submit } = setUp({ respond, wait: 60 });
     assert.equal((await submit(person())).status, "unconfirmed");
   });
 }
