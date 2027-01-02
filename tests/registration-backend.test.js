@@ -108,7 +108,7 @@ function replyOf(html) {
   return { ...sent };
 }
 
-function setUp({ origin = "https://script.google.com", change } = {}) {
+function setUp({ origin = "https://script.google.com", change, wait = 5000 } = {}) {
   const sheets = [];
   const script = loadScript(sheets);
   script.setupWebforge262();
@@ -125,7 +125,7 @@ function setUp({ origin = "https://script.google.com", change } = {}) {
     );
   };
   window.eval(
-    read("js/registration-backend.js").replace("WAIT = 30000", "WAIT = 60"),
+    read("js/registration-backend.js").replace("WAIT = 30000", `WAIT = ${wait}`),
   );
   return { window, sheets, submit: window.WebForge.backend.submit };
 }
@@ -191,7 +191,7 @@ for (const [name, options] of [
   ["that is unclear", { change: (d) => ({ ...d, message: "Error: registration could not be confirmed." }) }],
 ]) {
   test(`a reply ${name} is never shown as saved`, async () => {
-    const { submit } = setUp(options);
+    const { submit } = setUp({ ...options, wait: 60 });
     assert.equal((await submit(person())).status, "unconfirmed");
   });
 }
