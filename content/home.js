@@ -1,8 +1,8 @@
 WebForge.addText({
-  "home.title": { en: "Build a web app in a day", ar: "ابنِ تطبيق ويب في يوم" },
+  "home.title": { en: "Build a web app in a day", ar: "ابنِ تطبيق ويب في يوم واحد" },
   "home.intro": {
-    en: "WebForge is a web development event for PSU students. It starts with three online workshops. Then comes competition day, when you build a new app from scratch, alone or with a team. Yes, you can use AI.",
-    ar: "ويب فورج فعالية تطوير ويب لطلاب وطالبات جامعة الأمير سلطان. تبدأ بثلاث ورش عن بُعد، وبعدها يوم المسابقة اللي تبني فيه تطبيقًا جديدًا من الصفر، لحالك أو مع فريق. وإيه، تقدر تستخدم الذكاء الاصطناعي.",
+    en: "WebForge is a web development event for PSU students. It starts with three in-person workshops. Then comes competition day, when you build a new app from scratch, alone or with a team. Yes, you can use AI.",
+    ar: "ويب فورج فعالية تطوير ويب لطلاب وطالبات جامعة الأمير سلطان. تبدأ بثلاث ورش حضورية، وبعدها يوم المسابقة اللي تبني فيه تطبيقًا جديدًا من الصفر، لحالك أو مع فريق. وإيه، تقدر تستخدم الذكاء الاصطناعي.",
   },
   "home.seeSchedule": { en: "See the schedule", ar: "شوف الجدول" },
   "home.competitionDate": { en: "Competition date", ar: "تاريخ المسابقة" },
@@ -17,8 +17,8 @@ WebForge.addText({
   },
   "home.readFaq": { en: "Read the FAQ", ar: "اقرأ الأسئلة الشائعة" },
   "home.workshopsTitle": {
-    en: "Before the competition: three online workshops",
-    ar: "قبل المسابقة: ثلاث ورش عن بُعد",
+    en: "Before the competition: three in-person workshops",
+    ar: "قبل المسابقة: ثلاث ورش حضورية",
   },
   "home.competitionText": {
     en: "Every team gets the same new brief and has one day to build an app for it. The requirements change partway through, and at the end you present what you built.",

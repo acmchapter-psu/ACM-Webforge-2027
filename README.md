@@ -2,7 +2,7 @@
 
 Official website for **ACM WebForge 2027 (WebForge 2027)**.
 
-WebForge 2027 is a web development event for Prince Sultan University (PSU) students, run by the ACM student chapter at PSU. Participants prepare in three online workshops, then build a new web app from scratch in a one-day, in-person competition.
+WebForge 2027 is a web development event for Prince Sultan University (PSU) students, run by the ACM student chapter at PSU. Participants prepare in three in-person workshops, then build a new web app from scratch in a one-day, in-person competition.
 
 **Website:** https://acmchapter-psu.github.io/ACM-Webforge-2027/
 
@@ -37,7 +37,7 @@ PLAN → DESIGN → BUILD → DEBUG → PUBLISH → MEASURE → PRESENT
 | Workshop 3      | Publish and measure                                                            |
 | Competition day | Build an app for a new brief, handle a changed requirement and present the app |
 
-Dates, times and the competition venue will be announced on the website.
+The website has the dates. Times, rooms and the competition venue will be announced there.
 
 ## Website
 
@@ -56,6 +56,7 @@ The event introduces participants to:
 
 - Excalidraw
 - Google Stitch
+- Claude Design
 - Visual Studio Code
 - Node.js
 - Claude Code
@@ -79,7 +80,7 @@ ACM-Webforge-2027/
 ├── registration/        The Google Apps Script that saves registrations
 ├── tests/               Automated tests
 ├── tools/               The sync and check commands
-├── workshop-content/    Slides and checklists, added before each workshop
+├── workshop-content/    Slides and checklists for each workshop
 ├── index.html           Home page
 └── ...                  The other pages
 ```
@@ -100,7 +101,7 @@ To look at the site, open `index.html` in a browser. To change it, install [Node
 - **The menu or footer:** edit `tools/shell.js`, then run `npm run sync`.
 - **Colours, fonts and spacing:** edit `assets/styles/input.css`, then run `npm run build:css`. The home page map is laid out in `assets/styles/home.css`, which needs no build.
 - **Drawings:** the SVG files in `assets/art/`. Keep words out of them, because Arabic shows them mirrored.
-- **Workshop files:** put them in `workshop-content/workshop-1`, `workshop-2` or `workshop-3`. Then replace the two placeholder lines under "Workshop files" on that workshop's page with links.
+- **Workshop files:** these are in `workshop-content/workshop-1`, `workshop-2` and `workshop-3`. The slides are English only and hold their own text, so edit their HTML directly. `workshop-content/slides.css` sets their colours and fonts. Each workshop's page links to its files and last year's recording.
 - **Registration:** the form adds a row to the `Webforge_262` tab of the club's Google Sheet. `js/registration-backend.js` sends it and `registration/apps-script.gs` receives it. The script runs in the club's Google account, so a change to that file only takes effect once it is pasted there and deployed as a new version. Open or close the form in `content/facts.js`.
 
 Run `npm run check` and `npm test` before you commit.

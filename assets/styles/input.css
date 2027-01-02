@@ -285,6 +285,10 @@
     @apply font-semibold;
   }
 
+  .video {
+    @apply mt-6 aspect-video w-full max-w-3xl rounded-xl border-0 bg-ink;
+  }
+
   /* Numbered or dated rows */
   .rows {
     @apply divide-y divide-line/40 border-t border-line/40;

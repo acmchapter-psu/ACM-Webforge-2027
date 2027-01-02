@@ -1,0 +1,39 @@
+/* Gives the workshop slides the site's colours and fonts. Loaded after each page's own styles. */
+@font-face {
+  font-family: "Overpass";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/overpass-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Overpass";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/overpass-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Overpass";
+  font-weight: 900;
+  font-display: swap;
+  src: url("../assets/fonts/overpass-900.woff2") format("woff2");
+}
+
+:root {
+  --bg: #e4e9dc;
+  --ink: #14213d;
+  --sub: #465268;
+  --indigo: #123a78;
+  --teal: #a9d3b5;
+  --orange: #d9562f;
+}
+
+body {
+  background-image: none;
+  font-family: "Overpass", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+.terminal pre,
+.prompt-card .term,
+code {
+  font-family: Consolas, Menlo, "Courier New", monospace;
+}

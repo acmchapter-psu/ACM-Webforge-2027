@@ -96,7 +96,7 @@ for (const [name, file, from, to, expected] of [
   [
     "last year's date",
     "content/facts.js",
-    "date: null",
+    "time: null",
     'date: "2026-10-25"',
     /facts.js:\d+: leftover "2026"/,
   ],

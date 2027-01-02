@@ -91,13 +91,13 @@ WebForge.addText({
     ar: "لازم أحضر الورش عشان أشارك في المسابقة؟",
   },
   "faq.attendA": {
-    en: "No, but we recommend them. If you miss one, go through its slides and checklist before the competition.",
-    ar: "لا، بس ننصحك تحضرها. وإذا فاتتك ورشة، راجع العرض وقائمة المهام قبل المسابقة.",
+    en: "No, but we recommend them. If you miss one, watch last year's recording and go through its slides and checklist before the competition.",
+    ar: "لا، بس ننصحك تحضرها. وإذا فاتتك ورشة، شوف تسجيل السنة الماضية وراجع العرض وقائمة المهام قبل المسابقة.",
   },
   "faq.filesQ": { en: "Where are the workshop files?", ar: "وين ملفات الورش؟" },
   "faq.filesA": {
-    en: "On each workshop's page, once the instructor has added them.",
-    ar: "في صفحة كل ورشة، بعد ما يضيفها المدرّب.",
+    en: "On each workshop's page, along with last year's recording.",
+    ar: "في صفحة كل ورشة، ومعها تسجيل السنة الماضية.",
   },
 
   "faq.dayTitle": { en: "Competition day", ar: "يوم المسابقة" },

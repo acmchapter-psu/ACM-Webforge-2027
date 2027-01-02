@@ -10,20 +10,30 @@ WebForge.addText({
   },
   "workshops.missTitle": { en: "If you miss a workshop", ar: "إذا فاتتك ورشة" },
   "workshops.missText": {
-    en: "You can still take the others and compete. Go through the slides and checklist for the one you missed before competition day.",
-    ar: "تقدر تحضر الباقي وتشارك في المسابقة. بس راجع عرض الورشة اللي فاتتك وقائمة مهامها قبل يوم المسابقة.",
+    en: "You can still take the others and compete. Before competition day, watch last year's recording of the one you missed and go through its slides and checklist.",
+    ar: "تقدر تحضر الباقي وتشارك في المسابقة. بس قبل يوم المسابقة شوف تسجيل السنة الماضية للورشة اللي فاتتك، وراجع عرضها وقائمة مهامها.",
   },
 
   "workshop.steps": { en: "What it covers", ar: "وش تغطي الورشة" },
   "workshop.tools": { en: "Tools used", ar: "الأدوات المستخدمة" },
   "workshop.files": { en: "Workshop files", ar: "ملفات الورشة" },
-  "workshop.filesPending": {
-    en: "Slides and checklist will be added before the workshop.",
-    ar: "بنضيف العرض وقائمة المهام قبل الورشة.",
+  "workshop.filesText": {
+    en: "Based on last year's workshop, in English.",
+    ar: "مبنية على ورشة السنة الماضية، وباللغة الإنجليزية.",
   },
-  "workshop.recordingPending": {
-    en: "If the workshop is recorded, the recording will be here too.",
-    ar: "وإذا تسجّلت الورشة، بتلقى التسجيل هنا.",
+  "workshop.slides": { en: "Slides", ar: "العرض" },
+  "workshop.checklist": { en: "Checklist (PDF)", ar: "قائمة المهام (PDF)" },
+  "workshop.recording": {
+    en: "Last year's recording",
+    ar: "تسجيل السنة الماضية",
+  },
+  "workshop.recordingText": {
+    en: "You can watch it now. This year's workshop is live and in person.",
+    ar: "تقدر تشوفه من الحين. أما ورشة هالسنة فمباشرة وحضورية.",
+  },
+  "workshop1.recordingTool": {
+    en: "The recording uses a different design tool. This year we use Google Stitch and Claude Design.",
+    ar: "في التسجيل أداة تصميم مختلفة. هالسنة نستخدم Google Stitch و Claude Design.",
   },
   "workshop.next": { en: "Next", ar: "التالي" },
 
@@ -45,8 +55,8 @@ WebForge.addText({
     ar: "ارسم الصفحات ووش يصير لما أحد يستخدمها.",
   },
   "workshop1.step3": {
-    en: "Design the screens in Google Stitch",
-    ar: "صمّم الشاشات في Google Stitch",
+    en: "Design the screens in Google Stitch or Claude Design",
+    ar: "صمّم الشاشات في Google Stitch أو Claude Design",
   },
   "workshop1.step3Text": {
     en: "Try a few layouts, then check the best one on a phone.",

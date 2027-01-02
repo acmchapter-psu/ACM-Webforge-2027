@@ -10,17 +10,21 @@
 (function (root) {
   const WebForge = (root.WebForge = root.WebForge || {});
 
-  const online = { en: "Online", ar: "عن بُعد" };
+  const format = { en: "In person", ar: "حضوري" };
+  const place = {
+    en: "In person, room to be announced",
+    ar: "حضوري، والقاعة نعلن عنها لاحقًا",
+  };
 
   WebForge.facts = {
-    workshop1: { date: null, time: null, place: online },
-    workshop2: { date: null, time: null, place: online },
-    workshop3: { date: null, time: null, place: online },
+    workshop1: { date: "2027-01-10", time: null, format, place },
+    workshop2: { date: "2027-01-11", time: null, format, place },
+    workshop3: { date: "2027-01-13", time: null, format, place },
 
-    workshops: { en: "Three, online", ar: "ثلاث ورش عن بُعد" },
+    workshops: { en: "Three, in person", ar: "ثلاث ورش حضورية" },
 
     competition: {
-      date: null,
+      date: "2027-01-16",
       time: null,
       format: { en: "One day, in person", ar: "يوم واحد، حضوري" },
       venue: null,
@@ -51,6 +55,10 @@
     tools: {
       excalidraw: { name: "Excalidraw", url: "https://excalidraw.com" },
       stitch: { name: "Google Stitch", url: "https://stitch.google.com" },
+      claudeDesign: {
+        name: "Claude Design",
+        url: "https://claude.com/product/design",
+      },
       vscode: { name: "VS Code", url: "https://code.visualstudio.com" },
       node: { name: "Node.js", url: "https://nodejs.org" },
       git: { name: "Git", url: "https://git-scm.com" },
