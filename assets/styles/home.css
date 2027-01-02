@@ -1,0 +1,487 @@
+/*
+ * The home page map. Loaded after site.css, which holds the colours, signs and buttons.
+ *
+ * Narrow screens: text and pieces of the map (.scene) take turns down the page. Each piece is drawn 780
+ * wide, plus 500 each side for tablets, and --s is the size of one of those units on the screen.
+ * Wide screens: one drawing, 1440 wide plus 400 each side, with everything placed on it in --u, which is
+ * ten of its units. The whole map scales with the window.
+ * Drawings never contain words, and are mirrored for Arabic.
+ */
+.map {
+  --s: calc(min(100vw, 520px) / 780);
+  position: relative;
+  outline: none;
+  padding-top: 0.75rem;
+  /* The road behind the text. The first layer keeps it from showing above the entrance. */
+  background:
+    linear-gradient(rgb(var(--page)), rgb(var(--page))) top / 100% 32rem no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='22'%3E%3Cpath fill='%23f8f6ee' d='M0 0h86v22H0z'/%3E%3Cpath fill='%231e55bd' d='M31 0h24v22H31z'/%3E%3Ccircle cx='43' cy='11' r='2.5' fill='%23fff'/%3E%3C/svg%3E")
+    center 60rem / calc(86 * var(--s)) auto repeat-y;
+}
+.map h1 span,
+.map h2 span,
+.map h3 span {
+  display: block;
+}
+.map dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.map dd {
+  font-weight: 600;
+}
+.map > .sign,
+.map > .signs,
+.board,
+.door {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 2rem, 30rem);
+  margin-inline: auto;
+}
+.map .signs .sign {
+  position: relative;
+}
+.board {
+  background: #fff;
+  border-radius: 0.8rem;
+}
+
+/* ---- Narrow ---- */
+@media (max-width: 1151px) {
+  .welcome {
+    padding: 1.5rem 1.6rem;
+  }
+  .welcome h1 {
+    font-size: clamp(2.3rem, 11.5vw, 3.5rem);
+  }
+  .signs {
+    padding-top: 0.5rem;
+    /* The pole */
+    background: linear-gradient(90deg, #8a95a3 35%, #5b6675 35%) center / 0.9rem 100% no-repeat;
+  }
+  .signs .sign {
+    min-height: 2.9rem;
+    margin-bottom: 0.4rem;
+    padding: 0.5rem 1.3rem;
+  }
+  .signs .sign::after {
+    inset: 0.25rem;
+  }
+
+  .scene {
+    position: relative;
+    width: calc(780 * var(--s));
+    margin-inline: auto;
+  }
+  .scene::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: calc(-500 * var(--s));
+    width: calc(1780 * var(--s));
+    background: var(--art) 0 0 / 100% auto no-repeat;
+  }
+  html[dir="rtl"] .scene::before {
+    transform: scaleX(-1);
+  }
+  .scene > * {
+    position: absolute;
+    z-index: 2;
+  }
+  .entrance { --art: url("../art/phone-entrance.svg"); height: calc(720 * var(--s)); }
+  .scene1 { --art: url("../art/phone-workshop-1.svg"); height: calc(460 * var(--s)); }
+  .scene2 { --art: url("../art/phone-workshop-2.svg"); height: calc(460 * var(--s)); }
+  .scene3 { --art: url("../art/phone-workshop-3.svg"); height: calc(470 * var(--s)); }
+  .gate { --art: url("../art/phone-gate.svg"); height: calc(330 * var(--s)); }
+  .hall { --art: url("../art/phone-hall.svg"); height: calc(1110 * var(--s)); }
+  .awning { --art: url("../art/phone-kiosk.svg"); height: calc(200 * var(--s)); }
+  .exit { --art: url("../art/phone-exit.svg"); height: calc(260 * var(--s)); }
+
+  .register {
+    top: calc(196 * var(--s));
+    left: 50%;
+    width: 11rem;
+    min-height: 3.5rem;
+    transform: translateX(-50%);
+    border: 3px solid #14213d;
+    font-size: 1.5rem;
+  }
+  .see-schedule {
+    bottom: calc(24 * var(--s));
+    inset-inline-start: 1rem;
+  }
+  .welcome-text {
+    padding: 1.2rem 1.4rem;
+  }
+  .workshops-sign {
+    margin-top: 1.5rem;
+    padding: 1.6rem;
+  }
+  .workshops-sign h2 {
+    font-size: 1.75rem;
+  }
+  .workshops-sign p,
+  .day-sign p,
+  .card p,
+  .kiosk p {
+    margin-top: 0.6rem;
+  }
+  .card {
+    padding: 1rem 1.4rem 1.3rem;
+    border-top: 10px solid rgb(var(--accent));
+  }
+  .card h3 {
+    font-size: 1.6rem;
+  }
+  .card h3 span:first-child {
+    font-size: 1.05rem;
+  }
+  .scene1 .stop { inset-inline-start: calc(203 * var(--s)); top: calc(95 * var(--s)); }
+  .scene1 .online { inset-inline-start: calc(175 * var(--s)); top: calc(268 * var(--s)); }
+  .scene2 .stop { inset-inline-start: calc(470 * var(--s)); top: calc(100 * var(--s)); }
+  .scene2 .online { inset-inline-start: calc(440 * var(--s)); top: calc(210 * var(--s)); }
+  .scene3 .stop { inset-inline-start: calc(203 * var(--s)); top: calc(225 * var(--s)); }
+  .scene3 .online { inset-inline-start: calc(175 * var(--s)); top: calc(345 * var(--s)); }
+  .day-sign {
+    padding: 1.7rem 1.6rem;
+  }
+  .day-sign h2 {
+    font-size: clamp(2.6rem, 13.5vw, 4rem);
+    line-height: 1;
+  }
+  .hall {
+    margin-top: 1.25rem;
+  }
+  .screen {
+    inset-inline-start: calc(90 * var(--s));
+    top: calc(24 * var(--s));
+    width: calc(600 * var(--s));
+    min-height: calc(310 * var(--s));
+    padding: 0.4rem 1rem;
+  }
+  .screen .format {
+    font-size: 1.45rem;
+  }
+  .screen dl {
+    margin-top: 0.4rem;
+  }
+  .door {
+    display: flex;
+    margin-block: 1.25rem;
+    min-height: 3.5rem;
+    border: 3px solid #14213d;
+    font-size: 1.15rem;
+  }
+  .kiosk {
+    width: max(calc(656 * var(--s)), 17.5rem);
+    padding: 1.4rem;
+    border: 0.8rem solid #d6cfbe;
+    border-top-width: 1.2rem;
+    border-radius: 0 0 0.6rem 0.6rem;
+  }
+  .kiosk h2 {
+    font-size: 1.7rem;
+  }
+  .kiosk .btn {
+    margin-top: 1rem;
+  }
+}
+
+/* ---- Shared pieces ---- */
+.card h3 span:first-child {
+  color: rgb(var(--accent));
+}
+.card a:hover {
+  text-decoration: underline;
+}
+.see-schedule {
+  background: #fff;
+  color: rgb(var(--ink));
+}
+.stop {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 3px solid rgb(var(--accent));
+  border-radius: 50%;
+  background: #fff;
+  color: rgb(var(--accent));
+  font: 900 1.4rem/1 var(--font-sign);
+}
+.online {
+  padding: 0.1rem 0.7rem;
+  border-radius: 0.35rem;
+  background: rgb(var(--accent));
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 0.4rem solid #14213d;
+  border-radius: 0.5rem;
+  background: #1e55bd;
+  color: #fff;
+}
+.screen .format {
+  font-family: var(--font-sign);
+  font-weight: 900;
+  line-height: 1.3;
+}
+.screen dl div {
+  padding-block: 0.2rem;
+  border-top: 2px solid #a9d3d6;
+}
+/* Shown once the script has put the dot on the road. */
+.map .you {
+  visibility: hidden;
+  transition: opacity 0.2s;
+}
+.map-ready .map .you {
+  visibility: visible;
+}
+.you.flip b {
+  inset-inline: auto 2.25rem;
+}
+.you.flip b::before {
+  inset-inline: auto -0.25rem;
+}
+.you.behind {
+  opacity: 0;
+}
+
+/* ---- Wide ---- */
+@media (min-width: 1152px) {
+  .map {
+    --u: clamp(8px, min(100vw / 144, 100vh / 90), 14px);
+    width: calc(144 * var(--u));
+    height: calc(514 * var(--u));
+    margin: -5rem calc(50% - 72 * var(--u)) 0;
+    padding: 0;
+    background: none;
+    font-size: calc(1.9 * var(--u));
+    line-height: 1.45;
+  }
+  html[lang="ar"] .map {
+    line-height: 1.75;
+  }
+  .map::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(-40 * var(--u));
+    width: calc(224 * var(--u));
+    height: 100%;
+    background: url("../art/campus.svg") 0 0 / 100% auto no-repeat;
+  }
+  html[dir="rtl"] .map::before {
+    transform: scaleX(-1);
+  }
+  .map .signs,
+  .scene {
+    display: contents;
+  }
+  .map > .sign,
+  .map .signs .sign,
+  .map > .board,
+  .map > .door,
+  .scene > * {
+    position: absolute;
+    z-index: 2;
+    margin: 0;
+  }
+  .map .sign::after {
+    inset: calc(0.8 * var(--u));
+  }
+  .map .btn {
+    min-height: calc(4.8 * var(--u));
+    font-size: inherit;
+  }
+
+  .map > .welcome {
+    inset-inline-start: calc(6.4 * var(--u));
+    top: calc(10.8 * var(--u));
+    width: calc(86 * var(--u));
+    height: calc(36 * var(--u));
+    padding-inline: calc(4 * var(--u));
+    display: flex;
+    align-items: center;
+  }
+  .welcome h1 {
+    text-wrap: wrap;
+    font-size: calc(10.3 * var(--u));
+    line-height: 1.04;
+  }
+  html[lang="ar"] .welcome h1 {
+    line-height: 1.3;
+  }
+  .map .signs .sign {
+    inset-inline-start: calc(15.6 * var(--u));
+    width: calc(64 * var(--u));
+    height: calc(5.8 * var(--u));
+    padding-inline: calc(3.2 * var(--u));
+    font-size: calc(2 * var(--u));
+  }
+  .map .signs .sign:nth-child(1) { top: calc(50 * var(--u)); }
+  .map .signs .sign:nth-child(2) { top: calc(57 * var(--u)); }
+  .map .signs .sign:nth-child(3) {
+    top: calc(64 * var(--u));
+    inset-inline-start: calc(26.6 * var(--u));
+    width: calc(42 * var(--u));
+  }
+  .map .register {
+    inset-inline-start: calc(9.6 * var(--u));
+    top: calc(75.2 * var(--u));
+    width: calc(28 * var(--u));
+    height: calc(8.4 * var(--u));
+    border: calc(0.4 * var(--u)) solid #14213d;
+    font-size: calc(4 * var(--u));
+  }
+  .see-schedule {
+    inset-inline-start: calc(52 * var(--u));
+    top: calc(76.8 * var(--u));
+  }
+  .map > .welcome-text {
+    inset-inline-start: calc(7.2 * var(--u));
+    top: calc(99.6 * var(--u));
+    width: calc(82 * var(--u));
+    padding: calc(2 * var(--u)) calc(3.8 * var(--u));
+    font-size: calc(2 * var(--u));
+  }
+  html[lang="ar"] .welcome-text {
+    font-size: calc(1.9 * var(--u));
+    line-height: 1.6;
+  }
+
+  .map > .workshops-sign {
+    inset-inline-start: calc(7.2 * var(--u));
+    top: calc(115 * var(--u));
+    width: calc(82 * var(--u));
+    padding: calc(2.8 * var(--u)) calc(3.8 * var(--u));
+  }
+  .workshops-sign h2 {
+    font-size: calc(5.2 * var(--u));
+    line-height: 1.04;
+  }
+  html[lang="ar"] .workshops-sign h2 {
+    line-height: 1.35;
+  }
+  .workshops-sign p,
+  .day-sign p {
+    margin-top: calc(1.4 * var(--u));
+  }
+  .card {
+    padding: calc(1.6 * var(--u)) calc(2.2 * var(--u)) calc(2 * var(--u));
+    border-top: calc(1.4 * var(--u)) solid rgb(var(--accent));
+    font-size: calc(1.8 * var(--u));
+  }
+  .card h3 {
+    font-size: calc(3.2 * var(--u));
+    line-height: 1.04;
+  }
+  html[lang="ar"] .card h3 {
+    font-size: calc(2.7 * var(--u));
+    line-height: 1.35;
+  }
+  .card h3 span:first-child {
+    margin-bottom: calc(0.3 * var(--u));
+    font-size: calc(1.9 * var(--u));
+  }
+  .card p {
+    margin-top: calc(0.8 * var(--u));
+  }
+  .map > .card1 { inset-inline-start: calc(50 * var(--u)); top: calc(142 * var(--u)); width: calc(35 * var(--u)); }
+  .map > .card2 { inset-inline-start: calc(52 * var(--u)); top: calc(177 * var(--u)); width: calc(38 * var(--u)); }
+  .map > .card3 { inset-inline-start: calc(56 * var(--u)); top: calc(226 * var(--u)); width: calc(37 * var(--u)); }
+  .stop {
+    width: calc(6.4 * var(--u));
+    height: calc(6.4 * var(--u));
+    border-width: calc(0.4 * var(--u));
+    font-size: calc(4 * var(--u));
+  }
+  .online {
+    font-size: calc(1.7 * var(--u));
+    padding: calc(0.4 * var(--u)) calc(1.4 * var(--u));
+  }
+  .scene1 .stop { inset-inline-start: calc(26.8 * var(--u)); top: calc(143 * var(--u)); }
+  .scene1 .online { inset-inline-start: calc(24.8 * var(--u)); top: calc(164 * var(--u)); }
+  .scene2 .stop { inset-inline-start: calc(110.8 * var(--u)); top: calc(173.3 * var(--u)); }
+  .scene2 .online { inset-inline-start: calc(108.4 * var(--u)); top: calc(187.2 * var(--u)); }
+  .scene3 .stop { inset-inline-start: calc(28.6 * var(--u)); top: calc(221 * var(--u)); }
+  .scene3 .online { inset-inline-start: calc(26.8 * var(--u)); top: calc(242.6 * var(--u)); }
+
+  .map > .day-sign {
+    inset-inline-start: calc(6.4 * var(--u));
+    top: calc(275 * var(--u));
+    width: calc(88 * var(--u));
+    padding: calc(3.6 * var(--u)) calc(4.6 * var(--u)) calc(3.2 * var(--u));
+  }
+  .day-sign h2 {
+    font-size: calc(13.6 * var(--u));
+    line-height: 0.95;
+  }
+  html[lang="ar"] .day-sign h2 {
+    font-size: calc(11.4 * var(--u));
+    line-height: 1.25;
+  }
+  .day-sign p {
+    font-size: calc(2.2 * var(--u));
+  }
+  /* The hall's own screen carries the format, date and place. */
+  .screen {
+    inset-inline-start: calc(14.4 * var(--u));
+    top: calc(322.4 * var(--u));
+    width: calc(43.2 * var(--u));
+    height: calc(24 * var(--u));
+    padding: calc(1.6 * var(--u)) calc(2.8 * var(--u));
+    border-width: calc(1.1 * var(--u));
+  }
+  .screen .format {
+    font-size: calc(3.9 * var(--u));
+    white-space: nowrap;
+  }
+  .screen dl {
+    margin-top: calc(1.6 * var(--u));
+  }
+  .screen dl div {
+    padding-block: calc(0.6 * var(--u));
+  }
+  .map > .door {
+    inset-inline-start: calc(80 * var(--u));
+    top: calc(321 * var(--u));
+    width: calc(52 * var(--u));
+    height: calc(8.4 * var(--u));
+    border: calc(0.4 * var(--u)) solid #14213d;
+    font-size: calc(2.8 * var(--u));
+  }
+  .map > .kiosk {
+    inset-inline-start: calc(28.6 * var(--u));
+    top: calc(459.4 * var(--u));
+    width: calc(57.8 * var(--u));
+    padding: calc(2.6 * var(--u)) calc(3.4 * var(--u)) calc(3 * var(--u));
+  }
+  .kiosk h2 {
+    color: rgb(var(--accent));
+    font-size: calc(4 * var(--u));
+  }
+  html[lang="ar"] .kiosk h2 {
+    font-size: calc(3.5 * var(--u));
+  }
+  .kiosk p {
+    margin-top: calc(1.2 * var(--u));
+  }
+  .kiosk .btn {
+    margin-top: calc(1.8 * var(--u));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map .you {
+    transition: none;
+  }
+}

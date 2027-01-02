@@ -5,28 +5,36 @@
 /* Theme. Pages use the class names below, so a new look mostly means editing this file. */
 @layer base {
   :root {
-    --page: 255 255 255;
-    --panel: 244 246 249;
-    --ink: 23 28 38;
-    --muted: 82 91 107;
-    --line: 134 143 158;
-    --accent: 29 78 216;
+    --page: 228 233 220;
+    --panel: 255 255 255;
+    --ink: 20 33 61;
+    --muted: 70 82 104;
+    --line: 118 130 120;
+    --accent: 18 58 120;
     --on-accent: 255 255 255;
-    --error: 180 24 24;
-    --font: "Plex", "Segoe UI", Tahoma, Arial, sans-serif;
+    --yellow: 255 201 40;
+    --error: 168 26 26;
+    --font: "Plex", "Overpass", "Segoe UI", Tahoma, Arial, sans-serif;
+    --font-sign: "Alexandria", "Overpass", "Segoe UI", Tahoma, Arial, sans-serif;
   }
 
   @font-face {
-    font-family: "Plex";
+    font-family: "Overpass";
     font-weight: 400;
     font-display: swap;
-    src: url("../fonts/plex-latin-400.woff2") format("woff2");
+    src: url("../fonts/overpass-400.woff2") format("woff2");
   }
   @font-face {
-    font-family: "Plex";
+    font-family: "Overpass";
     font-weight: 600;
     font-display: swap;
-    src: url("../fonts/plex-latin-600.woff2") format("woff2");
+    src: url("../fonts/overpass-600.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Overpass";
+    font-weight: 900;
+    font-display: swap;
+    src: url("../fonts/overpass-900.woff2") format("woff2");
   }
   @font-face {
     font-family: "Plex";
@@ -42,25 +50,35 @@
     src: url("../fonts/plex-arabic-600.woff2") format("woff2");
     unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+FB50-FDFF, U+FE70-FEFC;
   }
+  @font-face {
+    font-family: "Alexandria";
+    font-weight: 900;
+    font-display: swap;
+    src: url("../fonts/alexandria-arabic-900.woff2") format("woff2");
+    unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+FB50-FDFF, U+FE70-FEFC;
+  }
 
   html {
-    @apply scroll-pt-24 bg-page font-sans text-ink;
+    @apply overflow-x-clip scroll-pt-6 bg-page font-sans text-ink;
   }
   /* Set by the script in each page's head, and removed once Arabic text is in place. */
   html.lang-pending body {
     visibility: hidden;
   }
   body {
-    @apply flex min-h-screen flex-col text-base leading-relaxed;
+    @apply flex min-h-screen flex-col overflow-x-clip text-[1.0625rem] leading-relaxed;
   }
   h1,
   h2,
   h3 {
-    @apply font-semibold leading-snug;
+    @apply font-sign font-black leading-tight;
     text-wrap: balance;
   }
+  html[lang="ar"] :is(h1, h2, h3) {
+    @apply leading-normal;
+  }
   h1 {
-    @apply text-3xl md:text-5xl md:leading-tight;
+    @apply text-4xl md:text-5xl;
   }
   h2 {
     @apply text-2xl md:text-3xl;
@@ -80,31 +98,133 @@
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-5xl px-5;
+    @apply mx-auto w-full max-w-5xl px-4 sm:px-6;
   }
   .text {
     @apply max-w-2xl;
   }
   .intro {
-    @apply mt-4 max-w-2xl text-lg text-muted md:text-xl md:leading-relaxed;
+    @apply mt-3 max-w-2xl text-lg;
   }
+  /* A blue road sign, used for page titles, the menu and the footer */
+  .sign {
+    @apply relative rounded-xl bg-accent text-on-accent;
+  }
+  .sign::after {
+    content: "";
+    @apply pointer-events-none absolute inset-2 rounded-md border-2 border-white/55;
+  }
+  .sign :focus-visible,
+  .site-header :focus-visible {
+    @apply outline-white;
+  }
+
+  /* The top of an inner page: a strip of the campus with the page's sign in it. The drawings in
+     assets/art are 2600 by 440 with the subject 400 right of the middle; Arabic mirrors them. */
   .page-head {
-    @apply pb-10 pt-10 md:pb-14 md:pt-16;
+    --height: 13.75rem;
+    --shift: -12.5rem;
+    @apply relative mb-6 overflow-x-clip;
+    padding-top: calc(var(--height) - 1rem);
+  }
+  .page-head::before {
+    content: "";
+    @apply absolute inset-x-0 top-0;
+    height: var(--height);
+    background: var(--art) calc(50% + var(--shift)) 0 / auto 100% no-repeat;
+  }
+  html[dir="rtl"] .page-head::before {
+    transform: scaleX(-1);
+  }
+  .page-head .sign {
+    @apply z-[2] px-7 py-7;
+  }
+  .page-head h1 {
+    @apply md:text-[2.6rem];
+  }
+  .page-head .btn {
+    @apply bg-panel text-ink;
+  }
+  .back a {
+    @apply inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4 hover:no-underline;
+  }
+  @media (min-width: 768px) {
+    .page-head {
+      --height: 27.5rem;
+      --shift: -7rem;
+      @apply mb-8 flex items-start pt-10;
+      min-height: var(--height);
+    }
+    .page-head .sign {
+      @apply w-[27rem] px-9 py-8;
+    }
+  }
+  @media (min-width: 1024px) {
+    .page-head {
+      --shift: 2rem;
+    }
+    .page-head .sign {
+      @apply w-[30rem];
+    }
+  }
+  .page-workshops { --art: url("../art/page-workshops.svg"); }
+  .page-workshop-1 { --art: url("../art/page-workshop-1.svg"); }
+  .page-workshop-2 { --art: url("../art/page-workshop-2.svg"); }
+  .page-workshop-3 { --art: url("../art/page-workshop-3.svg"); }
+  .page-competition { --art: url("../art/page-competition.svg"); }
+  .page-rules { --art: url("../art/page-rules.svg"); }
+  .page-faq { --art: url("../art/page-faq.svg"); }
+  .page-team { --art: url("../art/page-team.svg"); }
+  .page-register { --art: url("../art/page-register.svg"); }
+  .page-404 { --art: url("../art/page-404.svg"); }
+
+  /* The "You are here" dot. On inner pages it stands on the road in front of the building. */
+  .you {
+    @apply pointer-events-none absolute z-[1] h-0 w-0;
+  }
+  .you i {
+    @apply absolute -start-[1.35rem] -top-[1.35rem] h-[2.7rem] w-[2.7rem] rounded-full border-[0.4rem] border-white bg-yellow;
+    box-shadow: inset 0 0 0 0.2rem rgb(var(--ink));
+  }
+  .you b {
+    @apply absolute -top-[1.05rem] start-9 flex h-[2.1rem] items-center whitespace-nowrap rounded-md bg-yellow px-3 font-sign text-[0.95rem] font-black leading-none text-ink;
+  }
+  .you b::before {
+    content: "";
+    @apply absolute -start-1 top-[0.65rem] h-[0.8rem] w-[0.8rem] rotate-45 bg-yellow;
+  }
+  .page-head .you {
+    --scale: calc(var(--height) / 440);
+    inset-inline-start: calc(50% + var(--shift) + 400 * var(--scale));
+    top: calc(372 * var(--scale));
+  }
+  /* Not enough room after the dot, so the label goes before it. */
+  @media (min-width: 768px) and (max-width: 1219px) {
+    .page-head .you b {
+      inset-inline: auto 2.25rem;
+    }
+    .page-head .you b::before {
+      inset-inline: auto -0.25rem;
+    }
   }
   .section {
-    @apply border-t border-line/40 py-10 md:py-14;
+    @apply mb-5 rounded-xl border-t-[10px] border-accent bg-panel px-5 py-7 sm:px-9 md:mb-6 md:py-9;
   }
   .section > h2 {
-    @apply mb-6;
+    @apply mb-5;
   }
   .link {
     @apply font-semibold text-accent underline underline-offset-4 hover:no-underline;
   }
   .btn {
-    @apply inline-flex min-h-[44px] items-center justify-center rounded border border-accent bg-accent px-6 py-2 font-semibold text-on-accent hover:opacity-90 disabled:opacity-60;
+    @apply inline-flex min-h-[48px] items-center justify-center rounded-lg bg-accent px-6 py-2 text-center font-sign font-black leading-tight text-on-accent underline-offset-4 hover:underline disabled:opacity-60;
+  }
+  /* Yellow is kept for registering, the competition and the "You are here" dot. */
+  .btn-yellow {
+    @apply bg-yellow text-ink;
   }
   .btn-quiet {
-    @apply inline-flex min-h-[44px] items-center justify-center rounded border border-line bg-page px-4 py-2 font-semibold text-ink hover:border-ink;
+    @apply inline-flex min-h-[44px] items-center justify-center rounded-lg px-2 py-2 font-semibold hover:underline sm:px-3;
   }
   .bullets {
     @apply max-w-2xl list-disc space-y-2 ps-6;
@@ -112,19 +232,19 @@
 
   /* Header */
   .skip {
-    @apply sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-3 focus:z-10 focus:bg-page focus:p-3;
+    @apply sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-3 focus:z-20 focus:rounded-lg focus:bg-ink focus:p-3 focus:text-white;
   }
   .site-header {
-    @apply border-b border-line/40 bg-page;
+    @apply relative z-10 px-3 pt-3 lg:px-8 lg:pt-4;
   }
   .site-header .wrap {
-    @apply flex flex-wrap items-center gap-x-2 gap-y-2 py-3;
+    @apply flex max-w-none flex-wrap items-center gap-x-1 rounded-xl sm:gap-x-2 bg-accent px-1.5 py-2 ps-4 text-on-accent sm:px-2 sm:ps-4 lg:ps-6;
   }
   .brand {
-    @apply me-auto inline-flex min-h-[44px] items-center text-lg font-semibold;
+    @apply me-auto inline-flex min-h-[44px] items-center font-sign text-lg font-black sm:text-xl lg:me-0;
   }
   .menu {
-    @apply order-last w-full lg:order-none lg:w-auto;
+    @apply order-last w-full lg:order-none lg:mx-auto lg:w-auto;
   }
   .js .menu:not(.open) {
     @apply hidden lg:block;
@@ -133,10 +253,10 @@
     @apply flex flex-col lg:flex-row;
   }
   .menu a {
-    @apply flex min-h-[44px] items-center px-3 hover:underline;
+    @apply flex min-h-[44px] items-center px-3 font-semibold underline-offset-8 hover:underline;
   }
   .menu a[aria-current] {
-    @apply font-semibold text-accent underline underline-offset-8;
+    @apply font-semibold underline decoration-2 underline-offset-8;
   }
   .menu-button {
     @apply hidden;
@@ -157,7 +277,7 @@
 
   /* Label and value pairs, such as date and place */
   .facts {
-    @apply grid max-w-3xl gap-x-8 gap-y-4 sm:grid-cols-2;
+    @apply grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-3;
   }
   .facts dt {
     @apply text-muted;
@@ -170,6 +290,9 @@
   .rows {
     @apply divide-y divide-line/40 border-t border-line/40;
   }
+  .rows h3 {
+    @apply text-accent;
+  }
   .rows > li {
     @apply grid gap-x-8 gap-y-2 py-6 md:grid-cols-[14rem_1fr];
   }
@@ -180,16 +303,8 @@
     @apply text-muted;
   }
 
-  /* The competition on the home page, kept visibly apart from the workshops */
-  .feature {
-    @apply my-6 rounded bg-panel p-6 md:my-10 md:p-12;
-  }
-  .feature h2 {
-    @apply text-3xl md:text-5xl;
-  }
-
   .notice {
-    @apply max-w-2xl rounded border-s-4 border-accent bg-panel p-5;
+    @apply rounded-xl border-s-8 border-yellow bg-panel p-6;
   }
   .notice-error {
     @apply border-error;
@@ -197,7 +312,7 @@
 
   /* Questions */
   .qa {
-    @apply max-w-3xl border-b border-line/40;
+    @apply border-b border-line/40;
   }
   .qa summary {
     @apply min-h-[44px] cursor-pointer py-3 font-semibold;
@@ -217,7 +332,7 @@
     @apply text-muted;
   }
   .input {
-    @apply mt-1 block min-h-[44px] w-full rounded border border-line bg-page px-3 py-2 text-base text-ink;
+    @apply mt-1 block min-h-[44px] w-full rounded border border-line bg-panel px-3 py-2 text-base text-ink;
   }
   .input[aria-invalid="true"] {
     @apply border-2 border-error;
@@ -234,10 +349,22 @@
   }
 
   .site-footer {
-    @apply mt-auto border-t border-line/40 bg-panel py-8;
+    @apply relative z-[2] mt-auto px-4 pb-6 pt-4 text-center;
+  }
+  .site-footer .wrap {
+    @apply p-0;
+  }
+  .site-footer .sign {
+    @apply mx-auto -mt-1 w-fit px-8 py-5;
+  }
+  .site-footer .link {
+    @apply inline-block py-1.5 text-on-accent;
   }
   .logos {
-    @apply mt-5 flex flex-wrap items-center gap-6;
+    @apply flex flex-wrap items-center justify-center gap-x-12 gap-y-5 rounded-xl bg-panel px-6 py-6 md:justify-between md:px-16;
+  }
+  .logos img {
+    @apply h-auto max-w-[45%] md:max-w-none;
   }
 }
 

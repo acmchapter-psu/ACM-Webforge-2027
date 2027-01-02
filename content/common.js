@@ -16,6 +16,8 @@ WebForge.addText({
   },
   "logo.psu": { en: "Prince Sultan University", ar: "جامعة الأمير سلطان" },
 
+  "map.youAreHere": { en: "You are here", ar: "أنت هنا" },
+
   "nav.home": { en: "Home", ar: "الرئيسية" },
   "nav.workshops": { en: "Workshops", ar: "الورش" },
   "nav.competition": { en: "Competition", ar: "المسابقة" },

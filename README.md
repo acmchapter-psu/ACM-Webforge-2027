@@ -74,22 +74,20 @@ The website itself is plain HTML, JavaScript and Tailwind CSS 3, hosted on GitHu
 ```text
 ACM-Webforge-2027/
 ├── .github/workflows/   Publishes the website
-├── assets/              Logos, fonts and styles
+├── assets/              Logos, fonts, styles and the campus drawings
 ├── content/             Event facts and all text, in both languages
-├── demos/               Draft designs, not published
 ├── js/                  Language switch, menu, FAQ search and registration
 ├── registration/        The Google Apps Script that saves registrations
 ├── tests/               Automated tests
 ├── tools/               The sync and check commands
 ├── workshop-content/    Slides and checklists, added before each workshop
-├── home.html            Home page
-├── index.html           Temporary page for choosing a design
+├── index.html           Home page
 └── ...                  The other pages
 ```
 
 ## Working on the Website
 
-To look at the site, open `home.html` in a browser. To change it, install [Node.js](https://nodejs.org) 20 or newer, then run `npm install` once.
+To look at the site, open `index.html` in a browser. To change it, install [Node.js](https://nodejs.org) 20 or newer, then run `npm install` once.
 
 | Command             | What it does                                                               |
 | ------------------- | -------------------------------------------------------------------------- |
@@ -101,7 +99,8 @@ To look at the site, open `home.html` in a browser. To change it, install [Node.
 - **A date, time, place or tool:** edit `content/facts.js`, then run `npm run sync`. `null` shows as "To be announced".
 - **Text:** edit the matching file in `content/`, in both languages, then run `npm run sync`. Text typed into an HTML file is overwritten.
 - **The menu or footer:** edit `tools/shell.js`, then run `npm run sync`.
-- **Colours, fonts and spacing:** edit `assets/styles/input.css`, then run `npm run build:css`.
+- **Colours, fonts and spacing:** edit `assets/styles/input.css`, then run `npm run build:css`. The home page map is laid out in `assets/styles/home.css`, which needs no build.
+- **Drawings:** the SVG files in `assets/art/`. Keep words out of them, because Arabic shows them mirrored.
 - **Workshop files:** put them in `workshop-content/workshop-1`, `workshop-2` or `workshop-3`. Then replace the two placeholder lines under "Workshop files" on that workshop's page with links.
 - **Registration:** the form adds a row to the `Webforge_262` tab of the club's Google Sheet. `js/registration-backend.js` sends it and `registration/apps-script.gs` receives it. The script runs in the club's Google account, so a change to that file only takes effect once it is pasted there and deployed as a new version. Open or close the form in `content/facts.js`.
 
@@ -109,10 +108,10 @@ Run `npm run check` and `npm test` before you commit.
 
 ## Publishing
 
-On GitHub, go to **Actions → Publish website → Run workflow** and keep `main` selected. The workflow runs the checks and tests, uses `home.html` as the front page, and publishes the site. Changes do not go live until someone runs it.
+On GitHub, go to **Actions → Publish website → Run workflow** and keep `main` selected. The workflow runs the checks and tests, then publishes the site. Changes do not go live until someone runs it.
 
 ## Contact
 
 Questions about the event: [contact the club](https://acmchapter-psu.github.io/acm-psu-website/contact.html) or email acmchapter@psu.edu.sa.
 
-Fonts: IBM Plex Sans Arabic, under the licence in `assets/fonts/LICENSE.txt`.
+Fonts: Overpass, Alexandria and IBM Plex Sans Arabic, under the licence in `assets/fonts/LICENSE.txt`.

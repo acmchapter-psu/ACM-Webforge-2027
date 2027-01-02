@@ -4,33 +4,7 @@
     <!-- shared:head -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script>
-      (function (h) {
-        h.classList.add("js");
-        var l;
-        try {
-          l =
-            new URLSearchParams(location.search).get("lang") ||
-            localStorage.getItem("webforge-language");
-        } catch (e) {}
-        if (l === "ar") {
-          h.lang = "ar";
-          h.dir = "rtl";
-          h.classList.add("lang-pending");
-          setTimeout(function () {
-            h.classList.remove("lang-pending");
-          }, 3000);
-        } else {
-          var f = document.createElement("link");
-          f.rel = "preload";
-          f.as = "font";
-          f.type = "font/woff2";
-          f.crossOrigin = "";
-          f.href = "assets/fonts/plex-latin-400.woff2";
-          document.head.append(f);
-        }
-      })(document.documentElement);
-    </script>
+    <script>(function(h){h.classList.add("js");var l;try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("webforge-language")}catch(e){}if(l==="ar"){h.lang="ar";h.dir="rtl";h.classList.add("lang-pending");setTimeout(function(){h.classList.remove("lang-pending")},3000)}else{var f=document.createElement("link");f.rel="preload";f.as="font";f.type="font/woff2";f.crossOrigin="";f.href="assets/fonts/overpass-900.woff2";document.head.append(f)}})(document.documentElement)</script>
     <link rel="stylesheet" href="assets/styles/site.css" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/icon-180.png" />
@@ -69,82 +43,45 @@
     <a class="skip" href="#main" data-i18n="site.skip">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="home.html" data-i18n="site.name"
-          >WebForge 2027</a
-        >
-        <nav
-          id="menu"
-          class="menu"
-          aria-label="Main menu"
-          data-i18n-aria-label="site.menuLabel"
-        >
+        <a class="brand" href="index.html" data-i18n="site.name">WebForge 2027</a>
+        <nav id="menu" class="menu" aria-label="Main menu" data-i18n-aria-label="site.menuLabel">
           <ul>
-            <li><a href="home.html" data-i18n="nav.home">Home</a></li>
-            <li>
-              <a href="workshops.html" data-i18n="nav.workshops">Workshops</a>
-            </li>
-            <li>
-              <a href="competition.html" data-i18n="nav.competition"
-                >Competition</a
-              >
-            </li>
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="workshops.html" data-i18n="nav.workshops">Workshops</a></li>
+            <li><a href="competition.html" data-i18n="nav.competition">Competition</a></li>
             <li><a href="rules.html" data-i18n="nav.rules">Rules</a></li>
             <li><a href="faq.html" data-i18n="nav.faq">FAQ</a></li>
             <li><a href="team.html" data-i18n="nav.team">Team</a></li>
-            <li class="sm:hidden">
-              <a
-                href="register.html"
-                aria-current="page"
-                data-i18n="nav.register"
-                >Register</a
-              >
-            </li>
+            <li class="sm:hidden"><a href="register.html" aria-current="page" data-i18n="nav.register">Register</a></li>
           </ul>
         </nav>
-        <button id="language-button" class="btn-quiet needs-js" type="button">
-          <span lang="ar" class="when-en">العربية</span
-          ><span lang="en" class="when-ar">English</span>
-        </button>
-        <button
-          id="menu-button"
-          class="btn-quiet menu-button"
-          type="button"
-          aria-expanded="false"
-          aria-controls="menu"
-          data-i18n="site.menu"
-        >
-          Menu
-        </button>
-        <a
-          class="btn header-register"
-          href="register.html"
-          aria-current="page"
-          data-i18n="nav.register"
-          >Register</a
-        >
+        <button id="language-button" class="btn-quiet needs-js" type="button"><span lang="ar" class="when-en">العربية</span><span lang="en" class="when-ar">English</span></button>
+        <button id="menu-button" class="btn-quiet menu-button" type="button" aria-expanded="false" aria-controls="menu" data-i18n="site.menu">Menu</button>
+        <a class="btn btn-yellow header-register" href="register.html" aria-current="page" data-i18n="nav.register">Register</a>
       </div>
     </header>
     <!-- /shared:header -->
-    <main id="main" class="wrap" tabindex="-1">
-      <div class="page-head">
-        <h1 data-i18n="register.title">Register for WebForge</h1>
-        <p class="intro" data-i18n="register.intro">
-          One person fills in this form for the whole team.
-        </p>
+    <main id="main" tabindex="-1">
+      <div class="page-head page-register">
+        <div class="wrap">
+          <div class="sign">
+            <h1 data-i18n="register.title">Register for WebForge</h1>
+        <p class="intro" data-i18n="register.intro">One person fills in this form for the whole team.</p>
+          </div>
+        </div>
+        <div class="you" aria-hidden="true">
+          <i></i><b data-i18n="map.youAreHere">You are here</b>
+        </div>
       </div>
-      <div class="pb-14">
+      <div class="wrap">
+      <div class="pb-4">
         <div id="registration-soon" class="notice" hidden>
           <h2 data-i18n="register.soonTitle">Registration is not open yet</h2>
-          <p class="mt-2" data-i18n="register.soonText">
-            The form will appear on this page when it opens.
-          </p>
+          <p class="mt-2" data-i18n="register.soonText">The form will appear on this page when it opens.</p>
         </div>
         <div id="registration-closed" class="notice" hidden>
           <h2 data-i18n="register.closedTitle">Registration is closed</h2>
-          <p class="my-2" data-i18n="register.closedText">
-            If you have already registered and need to change something, contact
-            the club.
-          </p>
+          <p class="my-2" data-i18n="register.closedText">If you have already registered and need to change something, contact the club.</p>
           <p>
             <a
               class="link"
@@ -165,47 +102,33 @@
           </p>
         </div>
         <noscript>
-          <p class="notice" data-i18n="register.noScript">
-            This form needs JavaScript. Turn it on in your browser, or contact
-            the club to register.
-          </p>
+          <p class="notice" data-i18n="register.noScript">This form needs JavaScript. Turn it on in your browser, or contact the club to register.</p>
         </noscript>
         <div id="registration-open" class="needs-js" hidden>
           <div id="test-notice" class="notice mb-10" hidden>
             <h2 data-i18n="register.testTitle">This is a test form</h2>
-            <p class="mt-2" data-i18n="register.testText">
-              Nothing you type is saved or sent, and it does not register you.
-              Please use made-up details.
-            </p>
+            <p class="mt-2" data-i18n="register.testText">Nothing you type is saved or sent, and it does not register you. Please use made-up details.</p>
             <div class="field mt-4">
               <label for="test-result" data-i18n="register.testChoose"
                 >Result to test</label
               >
               <select id="test-result" class="input" autocomplete="off">
-                <option value="saved" data-i18n="register.testChooseSaved">
-                  Saved
-                </option>
+                <option value="saved" data-i18n="register.testChooseSaved">Saved</option>
                 <option
                   value="rejected"
                   data-i18n="register.testChooseRejected"
-                >
-                  Rejected
-                </option>
+                >Rejected</option>
                 <option
                   value="unconfirmed"
                   data-i18n="register.testChooseUnconfirmed"
-                >
-                  No clear answer
-                </option>
+                >No clear answer</option>
               </select>
             </div>
           </div>
 
-          <form id="registration-form" class="space-y-10" novalidate>
+          <form id="registration-form" class="section space-y-10" novalidate>
             <fieldset class="space-y-6">
-              <legend class="text-2xl font-semibold" data-i18n="register.you">
-                Your details
-              </legend>
+              <legend class="font-sign text-2xl font-black" data-i18n="register.you">Your details</legend>
               <p data-i18n="register.required">Everything here is required.</p>
               <div class="field">
                 <label for="fullName" data-i18n="register.fullName"
@@ -230,9 +153,7 @@
                   id="universityId-hint"
                   class="hint"
                   data-i18n="register.universityIdHint"
-                >
-                  9 digits
-                </p>
+                >9 digits</p>
                 <input
                   id="universityId"
                   name="universityId"
@@ -256,9 +177,7 @@
                   id="universityEmail-hint"
                   class="hint"
                   data-i18n="register.universityEmailHint"
-                >
-                  It ends in @psu.edu.sa
-                </p>
+                >It ends in @psu.edu.sa</p>
                 <input
                   id="universityEmail"
                   name="universityEmail"
@@ -279,9 +198,7 @@
                   id="phoneNumber-hint"
                   class="hint"
                   data-i18n="register.phoneNumberHint"
-                >
-                  10 digits starting with 0, or 9 digits without the 0
-                </p>
+                >10 digits starting with 0, or 9 digits without the 0</p>
                 <input
                   id="phoneNumber"
                   name="phoneNumber"
@@ -309,9 +226,7 @@
               </div>
             </fieldset>
             <fieldset class="space-y-6">
-              <legend class="text-2xl font-semibold" data-i18n="register.team">
-                Your team
-              </legend>
+              <legend class="font-sign text-2xl font-black" data-i18n="register.team">Your team</legend>
               <div class="field">
                 <label for="teamName" data-i18n="register.teamName"
                   >Team name</label
@@ -320,9 +235,7 @@
                   id="teamName-hint"
                   class="hint"
                   data-i18n="register.teamNameHint"
-                >
-                  Required, even if you are competing alone
-                </p>
+                >Required, even if you are competing alone</p>
                 <input
                   id="teamName"
                   name="teamName"
@@ -334,9 +247,7 @@
                 />
                 <p id="teamName-error" class="error" hidden></p>
               </div>
-              <p data-i18n="register.teammatesHint">
-                Leave the rest empty if you are competing alone.
-              </p>
+              <p data-i18n="register.teammatesHint">Leave the rest empty if you are competing alone.</p>
               <div id="teammates" class="space-y-6"></div>
               <template id="teammate-template">
                 <div class="field">
@@ -370,19 +281,13 @@
               />
             </div>
 
-            <p class="text text-muted" data-i18n="register.privacy">
-              The organizers use these details only to run the registration,
-              sort out teams and contact you about the event. To correct or
-              remove them, contact the club.
-            </p>
+            <p class="text text-muted" data-i18n="register.privacy">The organizers use these details only to run the registration, sort out teams and contact you about the event. To correct or remove them, contact the club.</p>
             <button
-              class="btn"
+              class="btn btn-yellow"
               id="submit-button"
               type="submit"
               data-i18n="register.submit"
-            >
-              Register
-            </button>
+            >Register</button>
 
             <div
               id="form-result"
@@ -426,56 +331,23 @@
           </div>
         </div>
       </div>
+    </div>
     </main>
     <!-- shared:footer -->
     <footer class="site-footer">
       <div class="wrap">
-        <p data-i18n="site.organizedBy">
-          Organized by the ACM student chapter at Prince Sultan University
-        </p>
-        <p>
-          <a
-            class="link"
-            href="https://acmchapter-psu.github.io/acm-psu-website/contact.html"
-            data-fact-href="contact.url"
-            data-i18n="site.contact"
-            >Contact the club</a
-          >
-          <span data-i18n="site.orEmail">or email</span>
-          <a
-            class="link"
-            dir="ltr"
-            href="mailto:acmchapter@psu.edu.sa"
-            data-fact-href="contact.mailto"
-            data-fact="contact.email"
-            >acmchapter@psu.edu.sa</a
-          >
-        </p>
         <div class="logos">
-          <img
-            src="assets/acm-logo.webp"
-            width="56"
-            height="56"
-            alt="ACM student chapter"
-            data-i18n-alt="logo.acm"
-            loading="lazy"
-          />
-          <img
-            src="assets/ccis-logo.webp"
-            width="174"
-            height="44"
-            alt="College of Computer and Information Sciences"
-            data-i18n-alt="logo.ccis"
-            loading="lazy"
-          />
-          <img
-            src="assets/psu-logo.webp"
-            width="178"
-            height="56"
-            alt="Prince Sultan University"
-            data-i18n-alt="logo.psu"
-            loading="lazy"
-          />
+          <img src="assets/acm-logo.webp" width="88" height="88" alt="ACM student chapter" data-i18n-alt="logo.acm" loading="lazy" />
+          <img src="assets/ccis-logo.webp" width="276" height="70" alt="College of Computer and Information Sciences" data-i18n-alt="logo.ccis" loading="lazy" />
+          <img src="assets/psu-logo.webp" width="280" height="88" alt="Prince Sultan University" data-i18n-alt="logo.psu" loading="lazy" />
+        </div>
+        <div class="sign">
+          <p class="font-semibold" data-i18n="site.organizedBy">Organized by the ACM student chapter at Prince Sultan University</p>
+          <p>
+            <a class="link" href="https://acmchapter-psu.github.io/acm-psu-website/contact.html" data-fact-href="contact.url" data-i18n="site.contact">Contact the club</a>
+            <span data-i18n="site.orEmail">or email</span>
+            <a class="link" dir="ltr" href="mailto:acmchapter@psu.edu.sa" data-fact-href="contact.mailto" data-fact="contact.email">acmchapter@psu.edu.sa</a>
+          </p>
         </div>
       </div>
     </footer>

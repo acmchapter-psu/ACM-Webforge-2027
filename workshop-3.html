@@ -4,33 +4,7 @@
     <!-- shared:head -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script>
-      (function (h) {
-        h.classList.add("js");
-        var l;
-        try {
-          l =
-            new URLSearchParams(location.search).get("lang") ||
-            localStorage.getItem("webforge-language");
-        } catch (e) {}
-        if (l === "ar") {
-          h.lang = "ar";
-          h.dir = "rtl";
-          h.classList.add("lang-pending");
-          setTimeout(function () {
-            h.classList.remove("lang-pending");
-          }, 3000);
-        } else {
-          var f = document.createElement("link");
-          f.rel = "preload";
-          f.as = "font";
-          f.type = "font/woff2";
-          f.crossOrigin = "";
-          f.href = "assets/fonts/plex-latin-400.woff2";
-          document.head.append(f);
-        }
-      })(document.documentElement);
-    </script>
+    <script>(function(h){h.classList.add("js");var l;try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("webforge-language")}catch(e){}if(l==="ar"){h.lang="ar";h.dir="rtl";h.classList.add("lang-pending");setTimeout(function(){h.classList.remove("lang-pending")},3000)}else{var f=document.createElement("link");f.rel="preload";f.as="font";f.type="font/woff2";f.crossOrigin="";f.href="assets/fonts/overpass-900.woff2";document.head.append(f)}})(document.documentElement)</script>
     <link rel="stylesheet" href="assets/styles/site.css" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/icon-180.png" />
@@ -62,74 +36,42 @@
     <a class="skip" href="#main" data-i18n="site.skip">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="home.html" data-i18n="site.name"
-          >WebForge 2027</a
-        >
-        <nav
-          id="menu"
-          class="menu"
-          aria-label="Main menu"
-          data-i18n-aria-label="site.menuLabel"
-        >
+        <a class="brand" href="index.html" data-i18n="site.name">WebForge 2027</a>
+        <nav id="menu" class="menu" aria-label="Main menu" data-i18n-aria-label="site.menuLabel">
           <ul>
-            <li><a href="home.html" data-i18n="nav.home">Home</a></li>
-            <li>
-              <a
-                href="workshops.html"
-                aria-current="true"
-                data-i18n="nav.workshops"
-                >Workshops</a
-              >
-            </li>
-            <li>
-              <a href="competition.html" data-i18n="nav.competition"
-                >Competition</a
-              >
-            </li>
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="workshops.html" aria-current="true" data-i18n="nav.workshops">Workshops</a></li>
+            <li><a href="competition.html" data-i18n="nav.competition">Competition</a></li>
             <li><a href="rules.html" data-i18n="nav.rules">Rules</a></li>
             <li><a href="faq.html" data-i18n="nav.faq">FAQ</a></li>
             <li><a href="team.html" data-i18n="nav.team">Team</a></li>
-            <li class="sm:hidden">
-              <a href="register.html" data-i18n="nav.register">Register</a>
-            </li>
+            <li class="sm:hidden"><a href="register.html" data-i18n="nav.register">Register</a></li>
           </ul>
         </nav>
-        <button id="language-button" class="btn-quiet needs-js" type="button">
-          <span lang="ar" class="when-en">العربية</span
-          ><span lang="en" class="when-ar">English</span>
-        </button>
-        <button
-          id="menu-button"
-          class="btn-quiet menu-button"
-          type="button"
-          aria-expanded="false"
-          aria-controls="menu"
-          data-i18n="site.menu"
-        >
-          Menu
-        </button>
-        <a
-          class="btn header-register"
-          href="register.html"
-          data-i18n="nav.register"
-          >Register</a
-        >
+        <button id="language-button" class="btn-quiet needs-js" type="button"><span lang="ar" class="when-en">العربية</span><span lang="en" class="when-ar">English</span></button>
+        <button id="menu-button" class="btn-quiet menu-button" type="button" aria-expanded="false" aria-controls="menu" data-i18n="site.menu">Menu</button>
+        <a class="btn btn-yellow header-register" href="register.html" data-i18n="nav.register">Register</a>
       </div>
     </header>
     <!-- /shared:header -->
-    <main id="main" class="wrap" tabindex="-1">
-      <p class="pt-6">
-        <a class="link" href="workshops.html" data-i18n="workshops.all"
+    <main id="main" tabindex="-1">
+      <div class="page-head page-workshop-3">
+        <div class="wrap">
+          <div class="sign">
+            <p class="back"><a href="workshops.html" data-i18n="workshops.all"
           >All workshops</a
-        >
-      </p>
-      <div class="page-head">
-        <h1 data-i18n="workshop3.title">Workshop 3: Publish and measure</h1>
-        <p class="intro" data-i18n="workshop3.intro">
-          Learn to move an app from your laptop to a public link, then check how
-          well it runs.
-        </p>
-        <dl class="facts mt-8">
+        ></p>
+            <h1 data-i18n="workshop3.title">Workshop 3: Publish and measure</h1>
+        <p class="intro" data-i18n="workshop3.intro">Learn to move an app from your laptop to a public link, then check how well it runs.</p>
+          </div>
+        </div>
+        <div class="you" aria-hidden="true">
+          <i></i><b data-i18n="map.youAreHere">You are here</b>
+        </div>
+      </div>
+      <div class="wrap">
+      <div class="section">
+        <dl class="facts">
           <div>
             <dt data-i18n="label.date">Date</dt>
             <dd data-fact="workshop3.date">To be announced</dd>
@@ -157,41 +99,25 @@
         <ol class="rows">
           <li>
             <h3 data-i18n="workshop3.step1">Publish with Vercel</h3>
-            <p class="text" data-i18n="workshop3.step1Text">
-              Connect a GitHub repository. Vercel then publishes every change
-              you push.
-            </p>
+            <p class="text" data-i18n="workshop3.step1Text">Connect a GitHub repository. Vercel then publishes every change you push.</p>
           </li>
           <li>
-            <h3 data-i18n="workshop3.step2">
-              Learn web addresses with Cloudflare
-            </h3>
-            <p class="text" data-i18n="workshop3.step2Text">
-              See how a domain or subdomain leads people to an app. You do not
-              need to buy a domain.
-            </p>
+            <h3 data-i18n="workshop3.step2">Learn web addresses with Cloudflare</h3>
+            <p class="text" data-i18n="workshop3.step2Text">See how a domain or subdomain leads people to an app. You do not need to buy a domain.</p>
           </li>
           <li>
             <h3 data-i18n="workshop3.step3">Help Google find a site</h3>
-            <p class="text" data-i18n="workshop3.step3Text">
-              Write clear page titles and submit the site in Google Search
-              Console. It can take Google days to list a new site.
-            </p>
+            <p class="text" data-i18n="workshop3.step3Text">Write clear page titles and submit the site in Google Search Console. It can take Google days to list a new site.</p>
           </li>
           <li>
             <h3 data-i18n="workshop3.step4">Test it with PageSpeed Insights</h3>
-            <p class="text" data-i18n="workshop3.step4Text">
-              Fix one problem from the report and run the test again. You are
-              not chasing a perfect score.
-            </p>
+            <p class="text" data-i18n="workshop3.step4Text">Fix one problem from the report and run the test again. You are not chasing a perfect score.</p>
           </li>
         </ol>
       </section>
       <section class="section">
         <h2 data-i18n="workshop.tools">Tools used</h2>
-        <p class="text mb-4" data-i18n="workshop.toolsText">
-          Set these up before the workshop if you want to follow along.
-        </p>
+        <p class="text mb-4" data-i18n="workshop.toolsText">Set these up before the workshop if you want to follow along.</p>
         <ul class="bullets">
           <li>
             <a
@@ -243,12 +169,8 @@
       <section class="section">
         <h2 data-i18n="workshop.files">Workshop files</h2>
         <!-- Replace these lines with links to files in workshop-content/ when they arrive. -->
-        <p data-i18n="workshop.filesPending">
-          Slides and checklist will be added before the workshop.
-        </p>
-        <p data-i18n="workshop.recordingPending">
-          If the workshop is recorded, the recording will be here too.
-        </p>
+        <p data-i18n="workshop.filesPending">Slides and checklist will be added before the workshop.</p>
+        <p data-i18n="workshop.recordingPending">If the workshop is recorded, the recording will be here too.</p>
       </section>
       <p class="section">
         <span data-i18n="workshop.next">Next</span>:
@@ -256,56 +178,23 @@
           >Competition day</a
         >
       </p>
+    </div>
     </main>
     <!-- shared:footer -->
     <footer class="site-footer">
       <div class="wrap">
-        <p data-i18n="site.organizedBy">
-          Organized by the ACM student chapter at Prince Sultan University
-        </p>
-        <p>
-          <a
-            class="link"
-            href="https://acmchapter-psu.github.io/acm-psu-website/contact.html"
-            data-fact-href="contact.url"
-            data-i18n="site.contact"
-            >Contact the club</a
-          >
-          <span data-i18n="site.orEmail">or email</span>
-          <a
-            class="link"
-            dir="ltr"
-            href="mailto:acmchapter@psu.edu.sa"
-            data-fact-href="contact.mailto"
-            data-fact="contact.email"
-            >acmchapter@psu.edu.sa</a
-          >
-        </p>
         <div class="logos">
-          <img
-            src="assets/acm-logo.webp"
-            width="56"
-            height="56"
-            alt="ACM student chapter"
-            data-i18n-alt="logo.acm"
-            loading="lazy"
-          />
-          <img
-            src="assets/ccis-logo.webp"
-            width="174"
-            height="44"
-            alt="College of Computer and Information Sciences"
-            data-i18n-alt="logo.ccis"
-            loading="lazy"
-          />
-          <img
-            src="assets/psu-logo.webp"
-            width="178"
-            height="56"
-            alt="Prince Sultan University"
-            data-i18n-alt="logo.psu"
-            loading="lazy"
-          />
+          <img src="assets/acm-logo.webp" width="88" height="88" alt="ACM student chapter" data-i18n-alt="logo.acm" loading="lazy" />
+          <img src="assets/ccis-logo.webp" width="276" height="70" alt="College of Computer and Information Sciences" data-i18n-alt="logo.ccis" loading="lazy" />
+          <img src="assets/psu-logo.webp" width="280" height="88" alt="Prince Sultan University" data-i18n-alt="logo.psu" loading="lazy" />
+        </div>
+        <div class="sign">
+          <p class="font-semibold" data-i18n="site.organizedBy">Organized by the ACM student chapter at Prince Sultan University</p>
+          <p>
+            <a class="link" href="https://acmchapter-psu.github.io/acm-psu-website/contact.html" data-fact-href="contact.url" data-i18n="site.contact">Contact the club</a>
+            <span data-i18n="site.orEmail">or email</span>
+            <a class="link" dir="ltr" href="mailto:acmchapter@psu.edu.sa" data-fact-href="contact.mailto" data-fact="contact.email">acmchapter@psu.edu.sa</a>
+          </p>
         </div>
       </div>
     </footer>

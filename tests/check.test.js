@@ -63,7 +63,7 @@ for (const [name, file, from, to, expected] of [
     "content/home.js",
     "Build a web app in a day",
     "Build an app",
-    /home.html: the text is out of date/,
+    /index.html: the text is out of date/,
   ],
   [
     "text outside the translation files",
@@ -74,14 +74,14 @@ for (const [name, file, from, to, expected] of [
   ],
   [
     "a broken link",
-    "home.html",
+    "index.html",
     'href="faq.html" data-i18n="home.readFaq"',
     'href="fqa.html" data-i18n="home.readFaq"',
     /broken link "fqa.html"/,
   ],
   [
     "a broken section link",
-    "home.html",
+    "index.html",
     'href="#schedule"',
     'href="#shedule"',
     /"#shedule" points to a section/,

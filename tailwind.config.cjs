@@ -14,9 +14,10 @@ module.exports = {
         line: color("line"),
         accent: color("accent"),
         "on-accent": color("on-accent"),
+        yellow: color("yellow"),
         error: color("error"),
       },
-      fontFamily: { sans: "var(--font)" },
+      fontFamily: { sans: "var(--font)", sign: "var(--font-sign)" },
     },
   },
 };
