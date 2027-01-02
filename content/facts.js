@@ -22,7 +22,7 @@
     competition: {
       date: null,
       time: null,
-      format: { en: "One day, in person", ar: "يوم واحد، حضوريًا" },
+      format: { en: "One day, in person", ar: "يوم واحد، حضوري" },
       venue: null,
     },
 
